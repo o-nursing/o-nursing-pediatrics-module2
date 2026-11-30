@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>O.Nursing — بنك أسئلة Module 2: Growth and Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --burg:#7C2D3E; --burg-d:#5C1F2D; --gold:#C9A227; --gold-l:#F5ECD7;
+  --cream:#FBF7F0; --warm:#F9EFEA; --ink:#2b2b2b; --mut:#8a7a72;
+  --green:#2e7d4f; --green-bg:#e6f4ec; --red:#b3261e; --red-bg:#fdecea;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:'Tajawal',sans-serif; background:var(--cream); color:var(--ink); min-height:100vh;}
+.wrap{max-width:760px; margin:0 auto; padding:0 18px 40px; width:100%;}
+/* header */
+header{padding:20px 0 8px; text-align:center;}
+.brand{font-family:'Great Vibes',cursive; font-size:34px; color:var(--burg); line-height:1;}
+.brand .dot{color:#FF8A5F;}
+.brand .star{color:var(--gold); font-size:20px; vertical-align:middle;}
+.sub{font-size:13px; color:var(--mut); margin-top:4px;}
+.rule{height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:12px auto 0; max-width:420px;}
+/* cards */
+.card{background:#fff; border:1px solid #ead9c9; border-radius:16px; padding:20px; margin-top:16px; box-shadow:0 2px 10px rgba(124,45,62,.06);}
+h1{font-size:21px; color:var(--burg); line-height:1.5;}
+h1 .en{font-size:15px; color:var(--mut); display:block; font-weight:500;}
+.meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+.pill{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:20px; padding:4px 12px; font-size:13px; font-weight:700;}
+.pill.soft{background:var(--warm); border-color:#e5c9c0;}
+/* level filter */
+.levels{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+.lvl{border:1.5px solid var(--gold); background:#fff; color:var(--burg); border-radius:20px; padding:7px 16px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
+.lvl.on{background:var(--burg); color:#fff; border-color:var(--burg);}
+.btn{display:block; width:100%; background:var(--burg); color:#fff; border:none; border-radius:12px; padding:14px; font-size:17px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:16px;}
+.btn:hover{background:var(--burg-d);}
+.btn.ghost{background:#fff; color:var(--burg); border:1.5px solid var(--burg); margin-top:10px;}
+.btn:disabled{opacity:.5; cursor:default;}
+.small{font-size:13px; color:var(--mut); text-align:center; margin-top:10px; line-height:1.7;}
+/* quiz */
+.prog{height:8px; background:#eee; border-radius:8px; overflow:hidden; margin-top:16px;}
+.prog i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--burg)); width:0%; transition:width .3s;}
+.qtop{display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:13px; color:var(--mut); font-weight:700;}
+.badge{font-size:12px; font-weight:800; border-radius:12px; padding:3px 10px;}
+.badge.easy{background:#e6f4ec; color:var(--green);}
+.badge.med{background:#fdf3d7; color:#8a6d00;}
+.badge.hard{background:#fdecea; color:var(--red);}
+.q{font-size:18px; font-weight:700; line-height:1.8; margin-top:12px; direction:ltr; text-align:left;}
+.q .ar-note{font-size:14px; color:var(--mut); font-weight:500; direction:rtl; text-align:right; display:block; margin-top:4px;}
+.opts{margin-top:14px; display:flex; flex-direction:column; gap:10px;}
+.opt{border:1.5px solid #e5d5c8; background:#fff; border-radius:12px; padding:12px 14px; font-size:16px; cursor:pointer; text-align:left; direction:ltr; font-family:inherit; line-height:1.5;}
+.opt:hover{border-color:var(--gold);}
+.opt.correct{border-color:var(--green); background:var(--green-bg);}
+.opt.wrong{border-color:var(--red); background:var(--red-bg);}
+.opt:disabled{cursor:default;}
+.tf{display:flex; gap:10px; margin-top:14px;}
+.tf .opt{flex:1; text-align:center; font-weight:800; font-size:17px;}
+.hintbtn{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:10px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; margin-top:14px;}
+.hint{display:none; background:#fffbe6; border:1px dashed var(--gold); border-radius:10px; padding:10px 14px; margin-top:10px; font-size:14px; line-height:1.8;}
+.hint.show{display:block;}
+.explain{display:none; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9;}
+.explain.show{display:block;}
+.explain.ok{background:var(--green-bg); border:1px solid var(--green);}
+.explain.no{background:var(--red-bg); border:1px solid var(--red);}
+.explain b{color:var(--burg);}
+.model{display:none; background:var(--warm); border:1px solid #e5c9c0; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9; white-space:pre-line;}
+.model.show{display:block;}
+textarea{width:100%; min-height:90px; border:1.5px solid #e5d5c8; border-radius:12px; padding:12px; font-family:inherit; font-size:15px; margin-top:14px; direction:ltr;}
+/* results */
+.score-ring{width:150px; height:150px; margin:10px auto; position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-ring .pct{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:800; color:var(--burg);}
+.res-line{text-align:center; font-size:16px; line-height:2;}
+.res-line b{color:var(--burg);}
+table.res{width:100%; border-collapse:collapse; margin-top:12px; font-size:14px;}
+table.res td, table.res th{border:1px solid #ead9c9; padding:8px; text-align:center;}
+table.res th{background:var(--burg); color:#fff;}
+.hidden{display:none !important;}
+footer{text-align:center; font-size:12px; color:var(--mut); margin-top:26px; line-height:1.8;}
+/* O.Nursing — QR-only: no copying, no printing */
+body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; }
+textarea{ -webkit-user-select:text; -moz-user-select:text; -ms-user-select:text; user-select:text; }
+#print-note{ display:none; }
+@media print{ body *{ display:none !important; } #print-note{ display:block !important; text-align:center; font-size:16px; font-weight:700; color:#7c2d3e; margin-top:40%; } }
+
+/* flashcards + special sections (Module 2) */
+.fcard{border:1.5px solid #e5d5c8; background:#fff; border-radius:12px; padding:12px 14px; margin-top:10px; cursor:pointer;}
+.fcard:hover{border-color:var(--gold);}
+.fcard .fq{font-weight:700; font-size:16px; line-height:1.7; direction:ltr; text-align:left;}
+.fcard .ftap{font-size:12.5px; color:var(--mut); margin-top:6px;}
+.fcard .model{margin-top:10px;}
+h2.sec{font-size:17px; color:var(--burg); margin-top:20px; line-height:1.6;}
+h2.sec .en{font-size:13px; color:var(--mut); display:block; font-weight:500;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="star">✦</span> O<span class="dot">.</span>Nursing <span class="star">✦</span></div>
+    <div class="sub">بنك أسئلة — Module 2 • Growth and Development • تمريض الأطفال</div>
+    <div class="rule"></div>
+  </header>
+
+  <!-- HOME -->
+  <div id="home" class="card">
+    <h1>Module 2: Growth and Development<span class="en">Module 2 — Growth and Development of Children (Chapter 2)</span></h1>
+    <div class="meta">
+      <span class="pill">19 سؤال</span>
+      <span class="pill soft">اختيار من متعدد + صح وخطأ</span>
+      <span class="pill soft">متدرجة: سهل ← متوسط ← صعب</span>
+      <span class="pill soft">+ 6 بطاقات مراجعة مقالية</span>
+    </div>
+    <p style="margin-top:12px; font-size:14.5px; line-height:1.9;">19 سؤال محسوب (اختيار من متعدد + صح وخطأ) شاملة كل أفكار الموديول: تعريف النمو والتطور وأنواعهما، المبادئ الثمانية، الاتجاهات، العوامل المؤثرة، مراحل النمو، حديث الولادة والرضيع والدارج وما قبل المدرسة وسن المدرسة والمراهقة — مع <b>تلميح</b> لكل سؤال وشرح بعد الإجابة. تحت الاختبار هتلاقي <b>بطاقات المراجعة</b> (الأسئلة المقالية الستة) و<b>أسئلة Special O.Nursing</b> الـ 13 — إجاباتها في المذكرة بس.</p>
+    <div class="levels" id="levels">
+      <button class="lvl on" data-lvl="all">الكل (19)</button>
+      <button class="lvl" data-lvl="easy">سهل (15)</button>
+      <button class="lvl" data-lvl="med">متوسط (1)</button>
+      <button class="lvl" data-lvl="hard">صعب (3)</button>
+    </div>
+    <button class="btn" id="btn-start">ابدأ الأسئلة ←</button>
+    <button class="btn ghost hidden" id="btn-resume">كمّل من حيث توقفت</button>
+    <div class="small" id="home-stats"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hidden">
+    <div class="prog"><i id="prog-fill"></i></div>
+    <div class="qtop"><span id="q-count"></span><span id="q-badge"></span><span id="q-score"></span></div>
+    <div class="q" id="q-stem"></div>
+    <div id="q-body"></div>
+    <button class="hintbtn" id="btn-hint">💡 تلميح</button>
+    <div class="hint" id="q-hint"></div>
+    <div class="explain" id="q-explain"></div>
+    <div class="model" id="q-model"></div>
+    <button class="btn hidden" id="btn-next">السؤال التالي ←</button>
+    <button class="btn hidden" id="btn-finish">عرض النتيجة</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="card hidden" style="text-align:center;">
+    <h1>النتيجة</h1>
+    <div class="score-ring">
+      <svg width="150" height="150" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="65" fill="none" stroke="#eee" stroke-width="10"/>
+        <circle id="ring-fg" cx="75" cy="75" r="65" fill="none" stroke="#7C2D3E" stroke-width="10" stroke-linecap="round" stroke-dasharray="408" stroke-dashoffset="408"/>
+      </svg>
+      <div class="pct" id="res-pct">0%</div>
+    </div>
+    <div class="res-line" id="res-line"></div>
+    <table class="res" id="res-table"></table>
+    <button class="btn" id="btn-retry">إعادة الأسئلة</button>
+    <button class="btn ghost" id="btn-home">رجوع للموديول الثاني</button>
+  </div>
+
+
+  <!-- FLASHCARDS -->
+  <div id="flashcards" class="card">
+    <h1>بطاقات المراجعة — الأسئلة المقالية<span class="en">Flashcards — Written Questions Q20–Q25 (6 cards)</span></h1>
+    <p style="margin-top:12px; font-size:14.5px; line-height:1.9;">اضغط على أي بطاقة عشان تشوف الإجابة النموذجية — جاوب لنفسك الأول، وبعدين اكشف الإجابة وقارن. البطاقات دي مش محسوبة في النتيجة.</p>
+    <div id="fc-list"></div>
+  </div>
+
+  <!-- SPECIAL O.NURSING QUESTIONS -->
+  <div id="special" class="card">
+    <h1>Special O.Nursing Questions<span class="en">أسئلة خاصة — إجاباتها في المذكرة بس (Special Notes)</span></h1>
+    <p style="margin-top:12px; font-size:14.5px; line-height:1.9;">الـ 13 سؤال دي على نفس المحتوى العلمي للمذكرة — إجاباتها موجودة في المذكرة (الشرح الرئيسي أو الـ Special Notes). اضغط على أي بطاقة عشان تشوف الإجابة النموذجية — مش محسوبة في النتيجة.</p>
+    <div id="sp-list"></div>
+  </div>
+
+  <footer>O.Nursing • Dr: Abdullah Shawky<br>الأسئلة من كتاب تمريض الأطفال — الفصل الثاني: النمو والتطور (ص 13–37) وأسئلة الامتحانات<br><b style="color:#7c2d3e;">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</b></footer>
+  <div id="print-note">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</div>
+</div>
+
+<script>
+const QUESTIONS = [
+ {
+  "id": "Q1",
+  "level": "easy",
+  "type": "mcq",
+  "q": "Development refers to: (Ch.2 p.13)",
+  "options": [
+   "Progressive increase in skill and capacity of function",
+   "Qualitative change in the child's functioning",
+   "Increase in size",
+   "A and B"
+  ],
+  "correct": 3,
+  "hint": "Development is about skills and function, not size.",
+  "explain": "Development is the <b>progressive increase in skill and capacity of function</b> — a qualitative change. Increase in size is growth, not development — so both (a) and (b)."
+ },
+ {
+  "id": "Q2",
+  "level": "easy",
+  "type": "mcq",
+  "q": "Types of growth include: (Ch.2 pp.13–14)",
+  "options": [
+   "Physical",
+   "Physiological",
+   "a and b",
+   "Motor",
+   "Social"
+  ],
+  "correct": 2,
+  "hint": "Growth has two types — one you measure, one by vital signs.",
+  "explain": "The types of <b>growth</b> are physical growth (head size, head circumference, thoracic diameter, weight, height, arm circumference) and physiological growth (temperature, pulse, respiration, blood pressure). Motor and social are types of development."
+ },
+ {
+  "id": "Q3",
+  "level": "med",
+  "type": "mcq",
+  "q": "Which principle is addressed when new parents are taught that infants lift their heads before their trunks? (Ch.2 p.14)",
+  "options": [
+   "Cephalocaudal",
+   "Proximodistal",
+   "General to specific",
+   "Autonomy vs shame"
+  ],
+  "correct": 0,
+  "hint": "Head before trunk — which direction is head-to-toes?",
+  "explain": "<b>Cephalocaudal</b>: growth proceeds from head down to toes — infants lift their heads before their trunks. Proximodistal is center to periphery; general to specific is simple to complex."
+ },
+ {
+  "id": "Q4",
+  "level": "easy",
+  "type": "mcq",
+  "q": "The normal newborn loses weight by 3–4 days after birth by: (Ch.2 pp.17–18)",
+  "options": [
+   "5% to 10%",
+   "5% to 15%",
+   "5% to 20%",
+   "10% to 20%"
+  ],
+  "correct": 0,
+  "hint": "A small loss in the first days — 5 to 10.",
+  "explain": "The normal newborn loses <b>5% to 10%</b> of weight by 3–4 days after birth: withdrawal of maternal hormones, loss of excess extracellular fluid, passage of meconium and urine, and limited food intake."
+ },
+ {
+  "id": "Q5",
+  "level": "easy",
+  "type": "mcq",
+  "q": "The anterior fontanel closes at: (Ch.2 p.18)",
+  "options": [
+   "3–5 months",
+   "6–8 months",
+   "12–18 months",
+   "18–24 months"
+  ],
+  "correct": 2,
+  "hint": "The diamond-shaped one closes in the second year.",
+  "explain": "The anterior fontanel (diamond, 3–4 cm × 2–3 cm) closes at <b>12–18 months</b>. The posterior fontanel closes by the end of the 1st–2nd month."
+ },
+ {
+  "id": "Q6",
+  "level": "easy",
+  "type": "mcq",
+  "q": "The posterior fontanel shape is: (Ch.2 p.18)",
+  "options": [
+   "Diamond",
+   "Triangular",
+   "Circle",
+   "Square"
+  ],
+  "correct": 1,
+  "hint": "Diamond is anterior — the other one is the triangle.",
+  "explain": "The posterior fontanel is <b>triangular</b>, between the occipital bone and two parietal bones. The anterior fontanel is diamond-shaped."
+ },
+ {
+  "id": "Q7",
+  "level": "easy",
+  "type": "mcq",
+  "q": "A cheese-like, yellowish-white substance, like cream cheese, covering the newborn's skin is called: (Ch.2 p.19)",
+  "options": [
+   "Desquamation",
+   "Lanugo hair",
+   "Vernix caseosa",
+   "Anterior fontanel"
+  ],
+  "correct": 2,
+  "hint": "Cheese-like and yellowish-white — the newborn's coating.",
+  "explain": "<b>Vernix caseosa</b> is a cheese-like, yellowish-white substance covering the newborn's skin. Lanugo is fine hair; desquamation is peeling."
+ },
+ {
+  "id": "Q8",
+  "level": "easy",
+  "type": "mcq",
+  "q": "The respiratory rate in the newborn is: (Ch.2 p.19)",
+  "options": [
+   "16–20 c/min",
+   "20–30 c/min",
+   "30–60 c/min",
+   "60–80 c/min"
+  ],
+  "correct": 2,
+  "hint": "Newborns breathe fast — 30 to 60.",
+  "explain": "Newborn respiration is <b>30–60 c/min</b>; heart rate 100–160 b/min; temperature 36.3–37.2 °C."
+ },
+ {
+  "id": "Q9",
+  "level": "hard",
+  "type": "mcq",
+  "q": "The following are feeding reflexes EXCEPT: (Ch.2 p.20)",
+  "options": [
+   "Rooting",
+   "Moro reflex",
+   "Gagging",
+   "Sucking"
+  ],
+  "correct": 1,
+  "hint": "Moro is listed separately in the book — not a feeding reflex.",
+  "explain": "Feeding reflexes are rooting, sucking, swallowing and gagging. The <b>Moro reflex</b> is listed in the book as a separate item, NOT under feeding reflexes — so it is the EXCEPT answer."
+ },
+ {
+  "id": "Q10",
+  "level": "hard",
+  "type": "mcq",
+  "q": "The infant gains weight during the first 4 months at a rate of: (Ch.2 pp.21–22)",
+  "options": [
+   "750 g/month",
+   "500 g/month",
+   "250 g/month",
+   "1000 g/month"
+  ],
+  "correct": 0,
+  "hint": "¾ kg a month in the first 4 months — convert to grams.",
+  "explain": "Weight gain birth to 4 months is <b>¾ kg/month = 750 g/month</b>; 5–8 months ½ kg/month; 9–12 months ¼ kg/month."
+ },
+ {
+  "id": "Q11",
+  "level": "easy",
+  "type": "mcq",
+  "q": "The infant can sit with adequate support at: (Ch.2 p.23)",
+  "options": [
+   "4 months",
+   "7 months",
+   "5 months",
+   "8 months"
+  ],
+  "correct": 0,
+  "hint": "4 months — sits with adequate support.",
+  "explain": "The infant sits with <b>adequate support at 4 months</b>; with slight support at 5 months; alone briefly at 6 months; alone at 7 months; alone steadily at 8 months."
+ },
+ {
+  "id": "Q12",
+  "level": "hard",
+  "type": "mcq",
+  "q": "Ahmed is 2 years old. His normal weight is: (Ch.2 pp.24–25)",
+  "options": [
+   "10 kg",
+   "12 kg",
+   "11 kg",
+   "14 kg"
+  ],
+  "correct": 1,
+  "hint": "Over-1-year formula: Age × 2 + 8.",
+  "explain": "Weight = Age in years × 2 + 8 kg → 2 × 2 + 8 = <b>12 kg</b>. The book also gives the average weight at 2 years as 12 kg."
+ },
+ {
+  "id": "Q13",
+  "level": "easy",
+  "type": "mcq",
+  "q": "The child can use 4-word sentences at: (Ch.2 p.30)",
+  "options": [
+   "5 years",
+   "4 years",
+   "3 years",
+   "6 years"
+  ],
+  "correct": 2,
+  "hint": "800–1000 words and 4-word sentences — at 3 years.",
+  "explain": "At <b>3 years</b> vocabulary is 800–1000 words and the child uses 4-word sentences and asks why."
+ },
+ {
+  "id": "Q14",
+  "level": "easy",
+  "type": "mcq",
+  "q": "The child knows left hand from right at: (Ch.2 p.33)",
+  "options": [
+   "6–8 years",
+   "8–10 years",
+   "10–12 years",
+   "12–14 years"
+  ],
+  "correct": 0,
+  "hint": "6–8 years — the school-age milestone.",
+  "explain": "At <b>6–8 years</b> the child knows left hand from right and can brush and comb hair; rides a bicycle."
+ },
+ {
+  "id": "Q15",
+  "level": "easy",
+  "type": "tf",
+  "q": "In the proximodistal direction, development proceeds from the center to the periphery. (Ch.2 p.14)",
+  "correct": true,
+  "hint": "Center to periphery — that's the definition.",
+  "explain": "TRUE — proximodistal growth proceeds from the <b>center of the body to the periphery</b> (e.g. sit and stand before using the fine muscles of the hands)."
+ },
+ {
+  "id": "Q16",
+  "level": "easy",
+  "type": "tf",
+  "q": "Mongolian spots usually disappear during the preschool age. (Ch.2 p.19)",
+  "correct": true,
+  "hint": "They fade in preschool age, untreated.",
+  "explain": "TRUE — Mongolian spots (blue-black pigmented spots at the base of the back and buttocks) usually disappear during the <b>preschool age</b> without treatment."
+ },
+ {
+  "id": "Q17",
+  "level": "easy",
+  "type": "tf",
+  "q": "Growth begins earlier in boys (10–14 years) than in girls (12–16 years). (Ch.2 pp.35–36)",
+  "correct": false,
+  "hint": "Check who starts earlier — girls or boys?",
+  "explain": "FALSE — growth begins earlier in <b>girls (10–14 years)</b> than in boys (12–16 years)."
+ },
+ {
+  "id": "Q18",
+  "level": "easy",
+  "type": "tf",
+  "q": "Parallel play occurs during the toddler stage. (Ch.2 p.27)",
+  "correct": true,
+  "hint": "Beside, not with — that's the toddler's play.",
+  "explain": "TRUE — play during the toddler age is typically <b>parallel</b> — beside rather than with another child."
+ },
+ {
+  "id": "Q19",
+  "level": "easy",
+  "type": "tf",
+  "q": "Acne is an inflammation of the sebaceous gland in the adolescent stage. (Ch.2 p.36)",
+  "correct": true,
+  "hint": "Sebaceous glands — the adolescent skin problem.",
+  "explain": "TRUE — acne is inflammation of the <b>sebaceous glands</b>, common in both sexes, mainly face, neck and chest."
+ },
+ {
+  "id": "Q20",
+  "level": "med",
+  "type": "written",
+  "q": "List the 8 principles of growth and development. (Ch.2 p.14)",
+  "model": "1) Growth and development are continuous processes. 2) Each stage depends upon the preceding one. 3) Each child has his own growth patterns, which vary within the child but within the normal rate. 4) All children go through a normal sequence of growth, but not in the same rate (individual differences). 5) Growth and development have predictable sequences — all human beings go through the same stages. 6) Not all body parts grow at the same rate at the same time (e.g. prenatally the head grows faster; after birth the other organs grow more rapidly than the head). 7) Although they go through a fixed and precise order, they do not progress at the same rate — there are periods of rapid growth and periods of slow growth. 8) They proceed in regular, related directions, which reflect physical development and maturation of neuromuscular functions.",
+  "hint": "Eight principles — continuous, depends on the preceding stage, own patterns…",
+  "explain": "The 8 principles exactly as listed in the book (p. 14) — continuous processes, each stage depends on the preceding one, own growth patterns, same sequence but not same rate, predictable sequences, body parts grow at different rates, fixed order but different rates, regular related directions."
+ },
+ {
+  "id": "Q21",
+  "level": "med",
+  "type": "written",
+  "q": "List the factors affecting growth and development. (Ch.2 p.16)",
+  "model": "1) Hereditary or genetic factors (genetic predisposition). 2) Factors related to mothers: mother's age (teenage mothers more likely to have premature children; mothers over 40 more likely to have an infant with Down syndrome), nutritional deficiencies, diabetic mother, exposure to radiation (gene mutations), smoking, German measles in the 1st trimester (fetal congenital anomalies), use of drugs. 3) Factors related to the fetus: mal-position in utero; faulty placental implantation (interferes with blood supply, affecting nutrients). 4) External environmental factors: socio-economic status, child's nutrition (malnutrition), child's health problems (congenital conditions), exercise (promotes circulation, physiologic activity, muscular development), mass media (positive or negative effect on behavioral development).",
+  "hint": "Four groups — hereditary, mother, fetus, environment.",
+  "explain": "The four groups from the book (p. 16): hereditary/genetic, mother-related, fetus-related, and external environmental factors."
+ },
+ {
+  "id": "Q22",
+  "level": "med",
+  "type": "written",
+  "q": "List the nursing care of the newborn infant. (Ch.2 p.21)",
+  "model": "1) Immediate assessment by Apgar scoring (5 signs × 0/1/2: heart rate, respiratory effort, muscle tone, reflex irritability, color; total 0–10). 2) Maintenance of a clear airway and initiation of respiration. 3) Maintain thermal environment. 4) Clamping the infant's cord. 5) Care of eyes. 6) Weighing the newborn. 7) Identification of the newborn. 8) Breast feeding. 9) Fostering and promoting parent–infant attachment.",
+  "hint": "Nine items — start with Apgar, end with attachment.",
+  "explain": "The 9 nursing-care items from the book (p. 21): Apgar assessment, clear airway, thermal environment, cord clamping, eye care, weighing, identification, breast feeding, parent–infant attachment."
+ },
+ {
+  "id": "Q23",
+  "level": "med",
+  "type": "written",
+  "q": "Write the motor development of the infant by month (2–12 months). (Ch.2 p.23)",
+  "model": "2 months: turns from side to back. 3 months: holds head erect and steady; holds an object put in hand. 4 months: sits with adequate support. 5 months: sits with slight support; pulls feet up to mouth when supine. 6 months: sits alone briefly; holds own bottle. 7 months: sits alone; holds a cup. 8 months: sits alone steadily; drinks from a cup with assistance. 9 months: crawls. 10 months: walks but with help. 11 months: walks holding on furniture. 12 months: stands alone for a variable length of time; walks a few steps.",
+  "hint": "Month by month — watch the three wordings of 'sit alone' (6, 7, 8 months).",
+  "explain": "The month-by-month motor milestones from the book (p. 23): sit with adequate support at 4 months, alone briefly at 6, alone at 7, alone steadily at 8 months."
+ },
+ {
+  "id": "Q24",
+  "level": "med",
+  "type": "written",
+  "q": "Write the care of the toddler. (Ch.2 pp.28–29)",
+  "model": "Physical care: bathing, dental care to prevent teeth decay, clothing (light or bright colors) and freedom to play. Sleep: 12–14 hours out of 24 hours, including a daytime nap of 1–2 hours. Safety measures: accidents are the major cause of death in children; toddlers are at greatest risk for accidental ingestions; motor vehicle accidents, burns, falls and playground injury are also common — parents must be alert at all times. Nutrition: 1300 calories/day; avoid diets high in sugar; adequate calcium and phosphorus for bone mineralization; whole milk until age 2; fat not restricted under 2 years, but over 2 years no more than 30% of total daily calories from fat. Health protection: immunization; injury prevention.",
+  "hint": "Five parts — physical care, sleep, safety, nutrition, health protection.",
+  "explain": "Toddler care from the book (pp. 28–29): physical care, 12–14 hours sleep, safety (accidents are the major cause of death), 1300 calories/day, immunization and injury prevention."
+ },
+ {
+  "id": "Q25",
+  "level": "med",
+  "type": "written",
+  "q": "List the problems of the school-age child. (Ch.2 pp.34–35)",
+  "model": "School phobia (rule out all organic causes first; most common complaints: abdominal pain, headache, vomiting, regression). Learning difficulties (reading, writing, understanding). Behavioral problems — aggressive, negative or disobedient behavior to feel important and control others: lying, stealing, cheating (reward desired behavior rather than punish undesired). Nutritional problems: overfeeding (obesity); underfeeding (inform parents about qualities of foods rather than quantities). Communicable diseases: e.g. diphtheria, typhoid fever, hepatitis A virus (assess immunization status, review booster times). Dental problems (good oral hygiene, brushing after meals, periodic referral to the dentist). Skeletal problems: bone fractures; scoliosis.",
+  "hint": "Seven problems — phobia, learning, behavior, nutrition, infections, dental, skeletal.",
+  "explain": "The school-age problems from the book (pp. 34–35): school phobia, learning difficulties, behavioral problems (lying, stealing, cheating), nutritional, communicable diseases, dental and skeletal problems."
+ }
+];
+</script>
+
+<script>
+const LVL = {easy:"سهل", med:"متوسط", hard:"صعب"};
+const LVLCLS = {easy:"easy", med:"med", hard:"hard"};
+const KEY = "onursing_pediatrics_module2_progress_v1";
+let selectedLvl = "all";
+let queue = [], idx = 0, score = 0, answered = 0, results = [];
+let levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+let locked = false;
+
+function $(id){ return document.getElementById(id); }
+function loadProg(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function saveProg(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
+
+function refreshHome(){
+  const p = loadProg();
+  const done = p.done || {}, correct = p.correct || {};
+  const n = Object.keys(done).length;
+  const c = Object.keys(correct).length;
+  $("home-stats").textContent = n ? ("تقدّمك: أجبت على " + n + " سؤال من 19 — إجابات صحيحة: " + c + (p.best!=null ? (" • أفضل نتيجة: " + p.best + "%") : "")) : "ابدأ من السهل وتدرّج — كل سؤال معه تلميح وشرح.";
+  $("btn-resume").classList.toggle("hidden", !n || n>=19);
+}
+document.querySelectorAll("#levels .lvl").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#levels .lvl").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); selectedLvl = b.dataset.lvl;
+  });
+});
+$("btn-start").addEventListener("click", ()=>startQuiz(false));
+$("btn-resume").addEventListener("click", ()=>startQuiz(true));
+
+function buildQueue(resume){
+  let pool = QUESTIONS.filter(q => q.type!=="written" && (selectedLvl==="all" || q.level===selectedLvl));
+  if(resume){
+    const p = loadProg(); const done = p.done || {};
+    pool = pool.filter(q => !done[q.id]);
+    if(!pool.length){ pool = QUESTIONS.filter(q => q.type!=="written" && (selectedLvl==="all" || q.level===selectedLvl)); }
+  }
+  return pool.slice();
+}
+function startQuiz(resume){
+  queue = buildQueue(resume); idx = 0; score = 0; answered = 0; results = [];
+  levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  queue.forEach(q=>{ if(q.type!=="written") levelStats[q.level].t++; });
+  $("home").classList.add("hidden"); $("results").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  renderQ();
+}
+function cur(){ return queue[idx]; }
+function renderQ(){
+  const q = cur(); locked = false;
+  $("prog-fill").style.width = (idx/queue.length*100) + "%";
+  $("q-count").textContent = "سؤال " + (idx+1) + " من " + queue.length;
+  $("q-badge").innerHTML = '<span class="badge '+LVLCLS[q.level]+'">'+LVL[q.level]+'</span>';
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  $("q-stem").innerHTML = q.q + (q.ar ? '<span class="ar-note">'+q.ar+'</span>' : "");
+  $("q-hint").classList.remove("show"); $("q-hint").textContent = q.hint || "";
+  $("btn-hint").style.display = q.hint ? "" : "none";
+  const ex = $("q-explain"); ex.classList.remove("show","ok","no"); ex.innerHTML = "";
+  const mo = $("q-model"); mo.classList.remove("show"); mo.textContent = "";
+  $("btn-next").classList.add("hidden"); $("btn-finish").classList.add("hidden");
+  const body = $("q-body"); body.innerHTML = "";
+  if(q.type === "mcq"){
+    const box = document.createElement("div"); box.className = "opts";
+    q.options.forEach((op,i)=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = op;
+      b.addEventListener("click", ()=>answerMcq(i, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "tf"){
+    const box = document.createElement("div"); box.className = "tf";
+    [["True", true], ["False", false]].forEach(([label, val])=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = label;
+      b.addEventListener("click", ()=>answerTf(val, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "written"){
+    const ta = document.createElement("textarea"); ta.placeholder = "اكتب إجابتك هنا…";
+    body.appendChild(ta);
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "أظهر الإجابة النموذجية";
+    b.addEventListener("click", ()=>{
+      if(locked) return; locked = true;
+      mo.textContent = q.model; mo.classList.add("show");
+      ex.innerHTML = "<b>الشرح:</b> " + q.explain; ex.classList.add("show","ok");
+      b.disabled = true; showNav();
+    });
+    body.appendChild(b);
+  }
+}
+$("btn-hint").addEventListener("click", ()=>{ $("q-hint").classList.toggle("show"); });
+function markProgress(id, ok){
+  const p = loadProg(); p.done = p.done || {}; p.correct = p.correct || {};
+  p.done[id] = true; if(ok) p.correct[id] = true; saveProg(p);
+}
+function finishAnswer(ok){
+  answered++; if(ok) score++;
+  markProgress(cur().id, ok);
+  results.push({id:cur().id, ok:ok});
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  showNav();
+}
+function showNav(){
+  if(idx < queue.length-1){ $("btn-next").classList.remove("hidden"); }
+  else { $("btn-finish").classList.remove("hidden"); }
+}
+function answerMcq(i, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (i === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach((el, j)=>{
+    el.disabled = true;
+    if(j === q.correct) el.classList.add("correct");
+    if(j === i && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + q.options[q.correct] + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+}
+function answerTf(val, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (val === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach(el=>{
+    el.disabled = true;
+    const v = el.textContent === "True";
+    if(v === q.correct) el.classList.add("correct");
+    if(el === btn && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + (q.correct ? "True" : "False") + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+}
+$("btn-next").addEventListener("click", ()=>{ idx++; renderQ(); });
+$("btn-finish").addEventListener("click", showResults);
+function showResults(){
+  $("quiz").classList.add("hidden"); $("results").classList.remove("hidden");
+  const total = results.length || 1;
+  const pct = Math.round(score/total*100);
+  $("res-pct").textContent = pct + "%";
+  const ring = $("ring-fg");
+  ring.style.strokeDashoffset = 408 - (408*pct/100);
+  const p = loadProg(); if(p.best==null || pct > p.best){ p.best = pct; saveProg(p); }
+  let msg = pct>=90 ? "ممتاز! الموضوع ده بقى في جيبك." : pct>=70 ? "كويس جداً — راجع الغلطات وهتبقى ممتاز." : pct>=50 ? "بداية كويسة — راجع الشرح والغلطات وحاول تاني." : "محتاج مراجعة — ارجع للشرح في الملف وحاول تاني.";
+  $("res-line").innerHTML = "أجبت صح على <b>" + score + "</b> من <b>" + total + "</b> سؤال<br>" + msg;
+  let rows = "<tr><th>المستوى</th><th>صح</th><th>من</th></tr>";
+  const agg = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  results.forEach(r=>{ const q = QUESTIONS.find(x=>x.id===r.id); if(!q) return; agg[q.level].t++; if(r.ok) agg[q.level].c++; });
+  ["easy","med","hard"].forEach(l=>{ if(agg[l].t) rows += "<tr><td>"+LVL[l]+"</td><td>"+agg[l].c+"</td><td>"+agg[l].t+"</td></tr>"; });
+  $("res-table").innerHTML = rows;
+}
+$("btn-retry").addEventListener("click", ()=>startQuiz(false));
+$("btn-home").addEventListener("click", ()=>{
+  $("results").classList.add("hidden"); $("home").classList.remove("hidden"); refreshHome();
+});
+
+/* O.Nursing — QR-only protection: block copying, right-click, printing */
+document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+document.addEventListener("copy", function(e){ e.preventDefault(); });
+document.addEventListener("cut", function(e){ e.preventDefault(); });
+document.addEventListener("dragstart", function(e){ e.preventDefault(); });
+document.addEventListener("keydown", function(e){
+  if((e.ctrlKey || e.metaKey) && ["c","x","u","s","p","a"].indexOf(e.key.toLowerCase()) !== -1){ e.preventDefault(); }
+});
+
+const SPECIAL = [
+ {
+  "id": "S1",
+  "q": "Which comes first in development, gross motor skills or fine motor skills? Give one example.",
+  "a": "Gross motor skills come first. Development proceeds from gross motor skills to fine motor skills — the child rakes objects at about 4 months before developing a pincer grasp at about 9 months (differentiation: simple to complex — the child learns to crawl before learning to walk)."
+ },
+ {
+  "id": "S2",
+  "q": "When is the Apgar score taken, and what does each score show? What score is normal?",
+  "a": "The Apgar score is taken at 1 minute and at 5 minutes after birth. The 1-minute score shows how well the baby tolerated the birthing process, and the 5-minute score shows how well the baby is adapting to the environment. A score of 7 to 10 is normal. (If the score is below 7, it is scored again at 10 minutes.)"
+ },
+ {
+  "id": "S3",
+  "q": "What is meant by failure to thrive, and how is the diagnosis made?",
+  "a": "Failure to thrive means failure to grow and develop at the expected rate. The diagnosis is given to children who fall below the 5th percentile on height and weight charts."
+ },
+ {
+  "id": "S4",
+  "q": "What do growth charts show the nurse?",
+  "a": "Growth charts plot a child's height and weight against children of the same age, and show a pattern of growth over time."
+ },
+ {
+  "id": "S5",
+  "q": "Name Piaget's four stages of cognitive development, with the age range of each.",
+  "a": "Sensorimotor (birth to 2 years), preoperational (2 to 7 years), concrete operational (7 to 11 years), and formal operational (11 years to adulthood)."
+ },
+ {
+  "id": "S6",
+  "q": "What is object permanence, and when does it develop?",
+  "a": "Object permanence is knowing that an object exists even when it cannot be seen or heard. It develops at about 8 months, in the sensorimotor stage — a good time to introduce peekaboo."
+ },
+ {
+  "id": "S7",
+  "q": "How does preschool play differ from toddler play?",
+  "a": "Preschool play is associative: the 3-year-old plays in small groups, learning to share and to play simple games with rules. Toddler play is parallel — beside rather than with another child."
+ },
+ {
+  "id": "S8",
+  "q": "A school-age child understands that a piece of clay rolled into a round ball is the same amount of clay rolled into a long skinny rope. Which Piaget stage is this, and at what age?",
+  "a": "The concrete operational stage (7 to 11 years) — the child understands conservation: the amount stays the same when only the shape changes."
+ },
+ {
+  "id": "S9",
+  "q": "A 15-year-old is taught about a new diagnosis using a book and a verbal explanation. Which Piaget stage is he in, and what can he do at this stage?",
+  "a": "The formal operational stage (11 years to adulthood). At this stage the adolescent can think logically and understand abstract concepts — through formal operational thinking, the adolescent can deal with a problem."
+ },
+ {
+  "id": "S10",
+  "q": "A 4-year-old is about to have a procedure. What can the nurse do to foster the child's sense of initiative?",
+  "a": "Let the child direct play and social interaction — for example, allow a minute for the child to tell a joke he just learned before starting the procedure. Taking initiative is the child asserting power and control over the world through directing play and social interaction."
+ },
+ {
+  "id": "S11",
+  "q": "What can the nurse do to foster a school-age child's sense of industry?",
+  "a": "Allow the child time to complete his schoolwork. The school-age child is focused on academic performance, and completing work gives a sense of industry and achievement while staying on target with peers."
+ },
+ {
+  "id": "S12",
+  "q": "Which Erikson psychosocial task is the toddler working on, and which is the infant working on?",
+  "a": "Toddler (1 to 3 years): autonomy versus shame and doubt — the child becomes more independent and starts to have some control over body functions. Infant (birth to 1 year): trust versus mistrust — the infant learns to trust as needs are met by the caregiver, especially during feeding."
+ },
+ {
+  "id": "S13",
+  "q": "A newborn cries to signal a need. How should the nurse respond, and why?",
+  "a": "Respond to the signal of need when the newborn cries. Allowing the infant to signal a need lets him control his environment and communicate more deliberately, while responding to the need develops trust."
+ }
+];
+function esc(s){ const d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+function renderFlashcards(){
+  const list = $("fc-list"); if(!list) return;
+  QUESTIONS.filter(q=>q.type==="written").forEach(q=>{
+    const c = document.createElement("div"); c.className = "fcard";
+    c.innerHTML = '<div class="fq">'+esc(q.q)+'</div><div class="ftap">اضغط لعرض الإجابة النموذجية</div><div class="model"></div>';
+    c.querySelector(".model").textContent = q.model;
+    c.addEventListener("click", ()=>{ c.querySelector(".model").classList.toggle("show"); });
+    list.appendChild(c);
+  });
+}
+function renderSpecial(){
+  const list = $("sp-list"); if(!list) return;
+  SPECIAL.forEach(item=>{
+    const c = document.createElement("div"); c.className = "fcard";
+    c.innerHTML = '<div class="fq">'+esc(item.q)+'</div><div class="ftap">اضغط لعرض الإجابة النموذجية</div><div class="model"></div>';
+    c.querySelector(".model").textContent = item.a;
+    c.addEventListener("click", ()=>{ c.querySelector(".model").classList.toggle("show"); });
+    list.appendChild(c);
+  });
+}
+renderFlashcards();
+renderSpecial();
+
+refreshHome();
+</script>
+<script src="timer-snippet-v2.js"></script>
+</body>
+</html>
