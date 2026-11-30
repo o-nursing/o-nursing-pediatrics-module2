@@ -4,174 +4,765 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>O.Nursing — بنك أسئلة Module 2: Growth and Development</title>
+<title>Special Notes — Module 2 | O.Nursing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
+/* ---- v3 design system: the research-flashcards template's exact layout,
+   re-skinned in the memo's Navy Medical LIGHT palette ---- */
 :root{
-  --burg:#7C2D3E; --burg-d:#5C1F2D; --gold:#C9A227; --gold-l:#F5ECD7;
-  --cream:#FBF7F0; --warm:#F9EFEA; --ink:#2b2b2b; --mut:#8a7a72;
-  --green:#2e7d4f; --green-bg:#e6f4ec; --red:#b3261e; --red-bg:#fdecea;
+  --bg-0:#EAF2F8; --bg-1:#F2F7FB;
+  --glass:#ffffff; --glass-brd:#C9D9E8; --glass-brd-hover:#5B8DB8;
+  --txt-hi:#22303C; --txt-mid:#5A6B7C; --txt-lo:#8A9BAE;
+  --navy:#1B3A5C; --navy-d:#122A44; --navy-dim:rgba(27,58,92,0.08); --navy-glow:rgba(91,141,184,0.35);
+  --sky:#5B8DB8; --sky-dim:rgba(91,141,184,0.12);
+  --green:#2E7D4F; --green-dim:#E6F4EC;
+  --red:#B3261E; --red-dim:#FDECEA;
+  --amber:#8A6D00; --amber-dim:#FDF3D7;
+  --radius:18px; --radius-sm:12px;
+  /* local timed bar reads these vars (navy values on purpose) */
+  --gold:#5B8DB8; --gold-l:#EAF2F8; --burg:#1B3A5C;
 }
 *{box-sizing:border-box; margin:0; padding:0;}
-body{font-family:'Tajawal',sans-serif; background:var(--cream); color:var(--ink); min-height:100vh;}
-.wrap{max-width:760px; margin:0 auto; padding:0 18px 40px; width:100%;}
-/* header */
-header{padding:20px 0 8px; text-align:center;}
-.brand{font-family:'Great Vibes',cursive; font-size:34px; color:var(--burg); line-height:1;}
-.brand .dot{color:#FF8A5F;}
-.brand .star{color:var(--gold); font-size:20px; vertical-align:middle;}
-.sub{font-size:13px; color:var(--mut); margin-top:4px;}
-.rule{height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:12px auto 0; max-width:420px;}
-/* cards */
-.card{background:#fff; border:1px solid #ead9c9; border-radius:16px; padding:20px; margin-top:16px; box-shadow:0 2px 10px rgba(124,45,62,.06);}
-h1{font-size:21px; color:var(--burg); line-height:1.5;}
-h1 .en{font-size:15px; color:var(--mut); display:block; font-weight:500;}
-.meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
-.pill{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:20px; padding:4px 12px; font-size:13px; font-weight:700;}
-.pill.soft{background:var(--warm); border-color:#e5c9c0;}
-/* level filter */
-.levels{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
-.lvl{border:1.5px solid var(--gold); background:#fff; color:var(--burg); border-radius:20px; padding:7px 16px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
-.lvl.on{background:var(--burg); color:#fff; border-color:var(--burg);}
-.btn{display:block; width:100%; background:var(--burg); color:#fff; border:none; border-radius:12px; padding:14px; font-size:17px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:16px;}
-.btn:hover{background:var(--burg-d);}
-.btn.ghost{background:#fff; color:var(--burg); border:1.5px solid var(--burg); margin-top:10px;}
-.btn:disabled{opacity:.5; cursor:default;}
-.small{font-size:13px; color:var(--mut); text-align:center; margin-top:10px; line-height:1.7;}
-/* quiz */
-.prog{height:8px; background:#eee; border-radius:8px; overflow:hidden; margin-top:16px;}
-.prog i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--burg)); width:0%; transition:width .3s;}
-.qtop{display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:13px; color:var(--mut); font-weight:700;}
-.badge{font-size:12px; font-weight:800; border-radius:12px; padding:3px 10px;}
-.badge.easy{background:#e6f4ec; color:var(--green);}
-.badge.med{background:#fdf3d7; color:#8a6d00;}
-.badge.hard{background:#fdecea; color:var(--red);}
-.q{font-size:18px; font-weight:700; line-height:1.8; margin-top:12px; direction:ltr; text-align:left;}
-.q .ar-note{font-size:14px; color:var(--mut); font-weight:500; direction:rtl; text-align:right; display:block; margin-top:4px;}
+html,body{height:100%;}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(91,141,184,0.20), transparent 60%),
+    radial-gradient(ellipse 900px 600px at 105% 10%, rgba(27,58,92,0.10), transparent 55%),
+    radial-gradient(ellipse 1200px 800px at 50% 120%, rgba(91,141,184,0.12), transparent 60%),
+    var(--bg-0);
+  color:var(--txt-hi);
+  min-height:100vh;
+  overflow-x:hidden;
+  padding-top:38px;
+}
+.mono{font-family:'JetBrains Mono',monospace;}
+.bg-pulse{position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.85;
+  display:flex; align-items:center; justify-content:center;}
+.bg-pulse svg{width:100%; height:100%;}
+.giant-target{transform-box:fill-box; transform-origin:center; animation:targetBreathe 7s ease-in-out infinite;}
+@keyframes targetBreathe{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+.target-spin{transform-box:fill-box; transform-origin:center; animation:targetSpin 22s linear infinite;}
+@keyframes targetSpin{to{transform:rotate(360deg);}}
+
+.app{position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column;}
+.wrap{max-width:760px; margin:0 auto; padding:0 20px; width:100%;}
+.topbar{padding:22px 0 14px; display:flex; align-items:center; justify-content:space-between;}
+.brand{display:flex; align-items:center; gap:10px;}
+.brand-mark{width:34px; height:34px; border-radius:10px; font-size:17px;
+  background:linear-gradient(135deg, var(--navy), var(--sky));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 0 24px var(--navy-glow); flex-shrink:0;}
+.brand-text{display:flex; flex-direction:column; line-height:1.15;}
+.brand-text b{font-size:15px; font-weight:800; letter-spacing:.2px;}
+.brand-text span{font-size:11px; color:var(--txt-lo); font-family:'JetBrains Mono',monospace; letter-spacing:.3px;}
+.pill-btn{background:var(--glass); border:1px solid var(--glass-brd); color:var(--txt-mid);
+  padding:8px 16px; border-radius:999px; font-family:'Tajawal',sans-serif; font-size:13px; font-weight:500;
+  cursor:pointer; transition:.18s;}
+.pill-btn:hover{border-color:var(--glass-brd-hover); color:var(--txt-hi); background:rgba(27,58,92,0.04);}
+.pill-btn:active{transform:scale(0.96);}
+.pill-btn:disabled{opacity:0.35; cursor:not-allowed;}
+.screen{display:none; flex:1; flex-direction:column;}
+.screen.active{display:flex;}
+
+.hero{padding:18px 0 8px;}
+.hero h1{font-size:26px; font-weight:800; line-height:1.35; margin-bottom:6px;}
+.hero h1 .accent{background:linear-gradient(90deg, var(--navy), var(--sky));
+  -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero p{color:var(--txt-mid); font-size:14px;}
+.stats-row{display:flex; gap:10px; margin:18px 0 22px;}
+.stat-chip{flex:1; background:var(--glass); border:1px solid var(--glass-brd); border-radius:var(--radius-sm);
+  padding:12px 14px;}
+.stat-chip .n{font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:600;}
+.stat-chip .l{font-size:11.5px; color:var(--txt-lo); margin-top:2px;}
+.stat-chip.navy .n{color:var(--navy);}
+.stat-chip.sky .n{color:var(--sky);}
+.stat-chip.green .n{color:var(--green);}
+.section-label{display:flex; align-items:center; justify-content:space-between; margin:4px 0 12px;
+  font-size:13px; color:var(--txt-lo); font-weight:500;}
+.section-label .sel-all{color:var(--sky); cursor:pointer; font-size:12.5px; font-weight:600;
+  background:none; border:none; font-family:'Tajawal',sans-serif;}
+.topic-list{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-bottom:16px;}
+.topic-card{position:relative; background:var(--glass); border:1px solid var(--glass-brd);
+  border-radius:var(--radius-sm); padding:13px 14px; cursor:pointer; transition:.16s;
+  display:flex; flex-direction:column; gap:10px;}
+.topic-card:hover{border-color:var(--glass-brd-hover); background:rgba(27,58,92,0.03);}
+.topic-card.checked{border-color:var(--navy);
+  background:linear-gradient(90deg, rgba(27,58,92,0.07), rgba(91,141,184,0.05));}
+.topic-card-top{display:flex; align-items:center; justify-content:space-between;}
+.topic-check{width:20px; height:20px; border-radius:6px; border:2px solid var(--glass-brd-hover);
+  flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:.16s;}
+.topic-card.checked .topic-check{background:linear-gradient(135deg, var(--navy), var(--sky)); border-color:transparent;}
+.topic-check svg{width:12px; height:12px; opacity:0; transition:.16s;}
+.topic-card.checked .topic-check svg{opacity:1;}
+.topic-info{min-width:0;}
+.topic-info .t-name{font-size:13px; font-weight:600; margin-bottom:3px; line-height:1.3;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  min-height:calc(1.3em * 2);}
+.topic-info .t-meta{font-size:10.5px; color:var(--txt-lo); font-family:'JetBrains Mono',monospace;}
+.topic-progress-ring{width:30px; height:30px; flex-shrink:0; position:relative;}
+.topic-progress-ring svg{transform:rotate(-90deg); width:100%; height:100%;}
+.topic-progress-ring .bg-ring{fill:none; stroke:rgba(27,58,92,0.10); stroke-width:3;}
+.topic-progress-ring .fg-ring{fill:none; stroke:var(--green); stroke-width:3; stroke-linecap:round; transition:stroke-dashoffset .3s;}
+.topic-progress-ring .pct{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:9px; font-family:'JetBrains Mono',monospace; color:var(--txt-mid);}
+.floating-bar{position:fixed; bottom:0; left:0; right:0; z-index:5;
+  padding:14px 20px calc(16px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, transparent, rgba(234,242,248,0.88) 25%, var(--bg-0) 60%);}
+.sel-count{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--txt-mid); white-space:nowrap;}
+.btn-primary{flex:1; background:linear-gradient(90deg, var(--navy), var(--sky)); color:#fff; border:none;
+  padding:15px 20px; border-radius:999px; font-family:'Tajawal',sans-serif; font-size:15px; font-weight:700;
+  cursor:pointer; transition:.16s; box-shadow:0 8px 30px -8px var(--navy-glow);
+  display:flex; align-items:center; justify-content:center; gap:8px;}
+.btn-primary:active{transform:scale(0.98);}
+.btn-primary:disabled{opacity:0.35; cursor:not-allowed; box-shadow:none;}
+.btn-primary svg{width:16px; height:16px;}
+
+/* ---- SETTINGS ---- */
+.settings-card{background:var(--glass); border:1px solid var(--glass-brd); border-radius:var(--radius);
+  padding:22px; margin-bottom:16px;}
+.settings-card h3{font-size:14px; font-weight:700; margin-bottom:14px; color:var(--txt-hi);
+  display:flex; align-items:center; gap:8px;}
+.settings-card h3 .num{width:20px; height:20px; border-radius:6px; background:var(--glass-brd);
+  display:flex; align-items:center; justify-content:center; font-size:11px;
+  font-family:'JetBrains Mono',monospace; color:var(--txt-mid);}
+.opt-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.opt-btn{background:rgba(27,58,92,0.03); border:1px solid var(--glass-brd); border-radius:11px;
+  padding:12px 10px; text-align:center; font-size:13px; font-weight:600; color:var(--txt-mid);
+  cursor:pointer; transition:.15s; font-family:'Tajawal',sans-serif;}
+.opt-btn:hover{border-color:var(--glass-brd-hover);}
+.opt-btn.active{background:linear-gradient(135deg, rgba(27,58,92,0.12), rgba(91,141,184,0.10));
+  border-color:var(--navy); color:var(--txt-hi);}
+.queue-note{font-size:12px; color:var(--txt-lo); margin-top:12px; font-family:'JetBrains Mono',monospace;}
+.progress-summary{display:flex; align-items:center; gap:14px; margin-bottom:6px;}
+.ring-big{width:56px; height:56px; position:relative; flex-shrink:0;}
+.ring-big svg{transform:rotate(-90deg); width:100%; height:100%;}
+.ring-big .bg-ring{fill:none; stroke:rgba(27,58,92,0.10); stroke-width:5;}
+.ring-big .fg-ring{fill:none; stroke:url(#ringGrad); stroke-width:5; stroke-linecap:round; transition:stroke-dashoffset .4s;}
+.ring-big .pct{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:'JetBrains Mono',monospace; font-weight:600; font-size:13px;}
+.progress-text b{font-size:15px; display:block;}
+.progress-text span{font-size:12.5px; color:var(--txt-lo);}
+.clear-progress{margin-right:auto; background:none; border:none; color:var(--txt-lo); font-size:12px;
+  cursor:pointer; display:flex; align-items:center; gap:5px; font-family:'Tajawal',sans-serif;}
+.clear-progress:hover{color:var(--red);}
+
+/* ---- STUDY ---- */
+.study-header{padding:16px 0 10px; display:flex; align-items:center; gap:12px;}
+.exit-btn{width:38px; height:38px; border-radius:11px; background:var(--glass); border:1px solid var(--glass-brd);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; transition:.15s;}
+.exit-btn:hover{border-color:var(--red);}
+.exit-btn svg{width:16px; height:16px; stroke:var(--txt-mid);}
+.exit-btn:hover svg{stroke:var(--red);}
+.qbar-track{flex:1; height:7px; border-radius:99px; background:rgba(27,58,92,0.10); overflow:hidden; position:relative;}
+.qbar-fill{height:100%; border-radius:99px; background:linear-gradient(90deg, var(--navy), var(--sky)); transition:width .3s;}
+.qcounter{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--txt-mid); white-space:nowrap; flex-shrink:0; direction:ltr;}
+.card-meta{display:flex; align-items:center; gap:8px; margin:6px 0 12px; flex-wrap:wrap;}
+.card-sec{font-size:11.5px; color:var(--txt-lo); font-family:'JetBrains Mono',monospace;}
+.ext-star{display:inline-flex; align-items:center; gap:4px; background:var(--amber-dim); color:var(--amber);
+  font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:999px;}
+.known-badge{display:inline-flex; align-items:center; gap:4px; background:var(--green-dim); color:var(--green);
+  font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:999px;}
+.review-badge{display:inline-flex; align-items:center; gap:4px; background:var(--sky-dim); color:var(--sky);
+  font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:999px;}
+
+.flashcard{perspective:1400px; cursor:pointer; flex:1; min-height:380px; max-height:58vh;}
+.fc-inner{position:relative; width:100%; height:100%; min-height:380px; max-height:58vh;
+  transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.3,1.15);}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg);}
+.fc-face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  background:var(--glass); border:1px solid var(--glass-brd); border-radius:var(--radius);
+  padding:26px 24px; overflow-y:auto; display:flex; flex-direction:column;}
+.fc-front{align-items:center; justify-content:center; text-align:center;}
+.fc-front .qnum{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--navy); margin-bottom:12px; font-weight:600;}
+.fc-front .qtitle{font-size:19px; font-weight:700; line-height:1.7; direction:ltr;}
+.fc-front .tap-hint{margin-top:22px; font-size:12px; color:var(--txt-lo); display:flex; align-items:center; gap:6px; justify-content:center;}
+.fc-front .fc-src{margin-top:14px;}
+.fc-back{transform:rotateY(180deg); direction:ltr; text-align:left;}
+.fc-back .tap-hint{margin-top:16px; font-size:12px; color:var(--txt-lo); text-align:center;}
+.ans-sub{font-size:13.5px; font-weight:800; color:var(--navy); margin:14px 0 6px;}
+.ans-sub:first-child{margin-top:0;}
+.fc-back p{font-size:14px; line-height:1.65; color:var(--txt-mid); margin:6px 0;}
+.fc-back ol{margin:6px 0 6px 4px; padding-left:20px;}
+.fc-back ol li{font-size:14px; line-height:1.6; color:var(--txt-hi); margin-bottom:6px; padding-left:4px;}
+.fc-back ol li::marker{color:var(--navy); font-weight:700; font-family:'JetBrains Mono',monospace;}
+.am-opts{margin-top:10px; padding-inline-start:22px; direction:ltr; text-align:left; line-height:1.8; font-size:15px;}
+.am-opts li{margin-top:2px;}
+.mark-row{display:flex; gap:10px; padding:16px 0 calc(8px + env(safe-area-inset-bottom));}
+.mark-btn{flex:1; padding:15px; border-radius:14px; border:1.5px solid var(--glass-brd); background:var(--glass);
+  color:var(--txt-hi); font-family:'Tajawal',sans-serif; font-size:14.5px; font-weight:700; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:8px; transition:.15s;}
+.mark-btn:active{transform:scale(0.97);}
+.mark-btn.know{border-color:var(--green); background:var(--green-dim);}
+.mark-btn.know:hover{background:rgba(46,125,79,0.14);}
+.mark-btn.dunno{border-color:var(--red); background:var(--red-dim);}
+.mark-btn.dunno:hover{background:rgba(179,38,30,0.12);}
+.study-nav{display:flex; gap:10px; padding-bottom:calc(16px + env(safe-area-inset-bottom));}
+.nav-btn{flex:1; padding:13px; border-radius:14px; border:1px solid var(--glass-brd); background:var(--glass);
+  color:var(--txt-hi); font-family:'Tajawal',sans-serif; font-size:14px; font-weight:700; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:6px; transition:.15s;}
+.nav-btn:hover{border-color:var(--glass-brd-hover);}
+.nav-btn:disabled{opacity:0.3; cursor:not-allowed;}
+.nav-btn svg{width:15px; height:15px;}
+
+/* ---- QUIZ (scored) — same flip-card design as the study screen ---- */
+.fc-front.quiz-front{align-items:stretch; justify-content:flex-start; text-align:left;}
+.fc-front.quiz-front .qnum{text-align:center;}
+.fc-front.quiz-front .tap-hint{justify-content:center;}
+.fc-back.quiz-back{direction:rtl; text-align:right;}
+.q{font-size:18px; font-weight:700; line-height:1.8; direction:ltr; text-align:left;}
+.q .ar-note{font-size:14px; color:var(--txt-mid); font-weight:500; direction:rtl; text-align:right; display:block; margin-top:4px;}
+.qsrc{margin-top:10px; direction:ltr; text-align:left;}
 .opts{margin-top:14px; display:flex; flex-direction:column; gap:10px;}
-.opt{border:1.5px solid #e5d5c8; background:#fff; border-radius:12px; padding:12px 14px; font-size:16px; cursor:pointer; text-align:left; direction:ltr; font-family:inherit; line-height:1.5;}
-.opt:hover{border-color:var(--gold);}
-.opt.correct{border-color:var(--green); background:var(--green-bg);}
-.opt.wrong{border-color:var(--red); background:var(--red-bg);}
+.opt{border:1.5px solid #C9D9E8; background:#fff; border-radius:12px; padding:12px 14px; font-size:16px; cursor:pointer; text-align:left; direction:ltr; font-family:inherit; line-height:1.5;}
+.opt:hover{border-color:var(--sky);}
+.opt.correct{border-color:var(--green); background:var(--green-dim);}
+.opt.wrong{border-color:var(--red); background:var(--red-dim);}
 .opt:disabled{cursor:default;}
 .tf{display:flex; gap:10px; margin-top:14px;}
 .tf .opt{flex:1; text-align:center; font-weight:800; font-size:17px;}
-.hintbtn{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:10px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; margin-top:14px;}
-.hint{display:none; background:#fffbe6; border:1px dashed var(--gold); border-radius:10px; padding:10px 14px; margin-top:10px; font-size:14px; line-height:1.8;}
+.hintbtn{background:var(--pale,#EAF2F8); color:var(--navy-d); border:1px solid var(--sky); border-radius:10px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; margin-top:14px;}
+.hint{display:none; background:#FFFBE6; border:1px dashed var(--sky); border-radius:10px; padding:10px 14px; margin-top:10px; font-size:14px; line-height:1.8; direction:rtl; text-align:right;}
 .hint.show{display:block;}
 .explain{display:none; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9;}
 .explain.show{display:block;}
-.explain.ok{background:var(--green-bg); border:1px solid var(--green);}
-.explain.no{background:var(--red-bg); border:1px solid var(--red);}
-.explain b{color:var(--burg);}
-.model{display:none; background:var(--warm); border:1px solid #e5c9c0; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9; white-space:pre-line;}
+.explain.ok{background:var(--green-dim); border:1px solid var(--green);}
+.explain.no{background:var(--red-dim); border:1px solid var(--red);}
+.explain b{color:var(--navy);}
+.model{display:none; background:var(--bg-1); border:1px solid #B9CBDD; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9; white-space:pre-line;}
 .model.show{display:block;}
-textarea{width:100%; min-height:90px; border:1.5px solid #e5d5c8; border-radius:12px; padding:12px; font-family:inherit; font-size:15px; margin-top:14px; direction:ltr;}
-/* results */
-.score-ring{width:150px; height:150px; margin:10px auto; position:relative;}
-.score-ring svg{transform:rotate(-90deg);}
-.score-ring .pct{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:800; color:var(--burg);}
+.badge{font-size:12px; font-weight:800; border-radius:12px; padding:3px 10px;}
+.badge.easy{background:#E6F4EC; color:var(--green);}
+.badge.med{background:#FDF3D7; color:#8A6D00;}
+.badge.hard{background:#FDECEA; color:var(--red);}
+/* source tag (on every question) */
+.srctag{display:inline-block; background:var(--pale,#EAF2F8); color:var(--navy); border:1px solid var(--sky); border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700; line-height:1.5;}
+.srctag.special{background:var(--navy); color:#fff; border-color:var(--navy);}
+/* level filter */
+.levels{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+.lvl{border:1.5px solid var(--sky); background:#fff; color:var(--navy); border-radius:20px; padding:7px 16px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
+.lvl.on{background:var(--navy); color:#fff; border-color:var(--navy);}
+/* generic buttons (also used by the local time-up card) */
+.card{background:#fff; border:1px solid #C9D9E8; border-radius:16px; padding:20px; margin-top:16px; box-shadow:0 2px 10px rgba(27,58,92,.07);}
+.btn{display:block; width:100%; background:var(--navy); color:#fff; border:none; border-radius:12px; padding:14px; font-size:17px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:16px;}
+.btn:hover{background:var(--navy-d);}
+.btn.ghost{background:#fff; color:var(--navy); border:1.5px solid var(--navy); margin-top:10px;}
+.btn:disabled{opacity:.5; cursor:default;}
+.small{font-size:13px; color:var(--txt-mid); text-align:center; margin-top:10px; line-height:1.7;}
+.legend{background:var(--pale,#EAF2F8); border:1px solid #B9CBDD; border-radius:12px; padding:12px 14px; margin-top:14px; font-size:13.5px; line-height:2; color:var(--txt-hi);}
+.legend b{color:var(--navy);}
+.legend .srctag{margin:0 2px;}
+
+/* ---- SUMMARY / RESULTS ---- */
+.results-hero{text-align:center; padding:36px 0 18px;}
+.results-ring{width:150px; height:150px; margin:0 auto 20px; position:relative;}
+.results-ring svg{transform:rotate(-90deg); width:100%; height:100%;}
+.results-ring .bg-ring{fill:none; stroke:rgba(27,58,92,0.08); stroke-width:9;}
+.results-ring .fg-ring{fill:none; stroke:url(#ringGradBig); stroke-width:9; stroke-linecap:round;
+  transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1);}
+.results-ring .pct-big{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+.results-ring .pct-big b{font-size:36px; font-family:'JetBrains Mono',monospace; font-weight:700;}
+.results-ring .pct-big span{font-size:11.5px; color:var(--txt-lo); margin-top:2px;}
+.results-hero h2{font-size:19px; font-weight:800; margin-bottom:6px;}
+.results-hero p{color:var(--txt-mid); font-size:13.5px;}
+.results-stats{display:flex; gap:10px; margin:20px 0;}
+.rstat{flex:1; text-align:center; background:var(--glass); border:1px solid var(--glass-brd); border-radius:14px;
+  padding:16px 10px;}
+.rstat .n{font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:700;}
+.rstat .l{font-size:11.5px; color:var(--txt-lo); margin-top:3px;}
+.rstat.known .n{color:var(--green);}
+.rstat.unknown .n{color:var(--red);}
+.results-actions{display:flex; gap:10px;}
+.review-section{margin:26px 0 100px;}
+.review-section h3{font-size:14px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+.review-item{background:var(--glass); border:1px solid var(--glass-brd); border-radius:14px; padding:16px;
+  margin-bottom:10px; cursor:pointer;}
+.review-item .rq{font-size:13.5px; font-weight:600; line-height:1.55; direction:ltr; text-align:left;}
+.review-item .ra{display:none; margin-top:10px; border-top:1px solid var(--glass-brd); padding-top:10px;
+  direction:ltr; text-align:left;}
+.review-item.open .ra{display:block;}
+.review-item .ra .ans-sub{font-size:12.5px;}
+.review-item .ra p{font-size:12.5px; line-height:1.6; color:var(--txt-mid); margin:5px 0;}
+.review-item .ra ol{margin:5px 0; padding-left:18px;}
+.review-item .ra ol li{font-size:12.5px; line-height:1.55; margin-bottom:5px;}
+.review-item .ra ol li::marker{color:var(--navy); font-weight:700;}
+.empty-review{text-align:center; padding:30px 20px; color:var(--txt-lo); font-size:13.5px;}
+.footer-credit{text-align:center; padding:26px 0 calc(30px + env(safe-area-inset-bottom));
+  font-size:11.5px; color:var(--txt-lo); font-family:'JetBrains Mono',monospace;}
 .res-line{text-align:center; font-size:16px; line-height:2;}
-.res-line b{color:var(--burg);}
-table.res{width:100%; border-collapse:collapse; margin-top:12px; font-size:14px;}
-table.res td, table.res th{border:1px solid #ead9c9; padding:8px; text-align:center;}
-table.res th{background:var(--burg); color:#fff;}
+.res-line b{color:var(--navy);}
+table.res{width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; background:#fff;}
+table.res td, table.res th{border:1px solid #C9D9E8; padding:8px; text-align:center;}
+table.res th{background:var(--navy); color:#fff;}
+footer{text-align:center; font-size:12px; color:var(--txt-mid); margin-top:26px; line-height:1.8;}
+footer b{color:var(--navy);}
 .hidden{display:none !important;}
-footer{text-align:center; font-size:12px; color:var(--mut); margin-top:26px; line-height:1.8;}
+/* ---- fixed top strip: dua + rotating dhikr ---- */
+.top-strip{position:fixed; top:0; left:0; right:0; z-index:60;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:9px 14px;
+  background:linear-gradient(90deg, rgba(27,58,92,0.10), rgba(91,141,184,0.08));
+  border-bottom:1px solid var(--glass-brd);}
+.top-strip .dua{font-size:11px; color:var(--txt-mid); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.top-strip .dua b{color:var(--navy);}
+.dhikr{font-size:11px; font-weight:700; color:var(--amber); white-space:nowrap; transition:opacity .45s; flex-shrink:0;}
+.dhikr.fade{opacity:0;}
+/* ---- requeue time chips ---- */
+.time-row{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+.time-row.disabled{opacity:0.3; pointer-events:none;}
+.time-chip{background:rgba(27,58,92,0.03); border:1px solid var(--glass-brd); border-radius:999px;
+  padding:8px 16px; font-size:12.5px; color:var(--txt-mid); cursor:pointer; transition:.15s;
+  font-family:'JetBrains Mono',monospace;}
+.time-chip.active{background:var(--sky-dim); border-color:var(--sky); color:var(--txt-hi);}
+/* ---- missed bin ---- */
+.missed-bin{display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:linear-gradient(90deg, rgba(138,109,0,0.10), rgba(179,38,30,0.06));
+  border:1px solid rgba(138,109,0,0.35); border-radius:var(--radius-sm);
+  padding:14px 16px; margin-bottom:12px;}
+.missed-bin b{font-size:13.5px; display:block;}
+.missed-bin span{font-size:11.5px; color:var(--txt-lo); font-family:'JetBrains Mono',monospace;}
+.toast{position:fixed; bottom:110px; left:50%; transform:translateX(-50%) translateY(10px); z-index:70;
+  background:rgba(27,58,92,0.95); border:1px solid var(--navy); color:#fff;
+  font-size:13px; font-weight:600; padding:10px 20px; border-radius:999px;
+  opacity:0; pointer-events:none; transition:.3s; white-space:nowrap;}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-thumb{background:rgba(27,58,92,0.20); border-radius:99px;}
+@media (max-width:400px){
+  .fc-front .qtitle{font-size:16.5px;}
+  .hero h1{font-size:22px;}
+}
+
+.brand-signature{font-family:'Great Vibes',cursive;font-size:40px;line-height:1.2;
+  text-align:center;color:#1B3A5C;padding:14px 10px 2px;position:relative;z-index:2;
+  text-shadow:0 2px 18px rgba(91,141,184,.35);}
+.brand-sub{text-align:center;font-size:11px;color:var(--txt-lo);letter-spacing:2px;
+  position:relative;z-index:2;padding-bottom:4px;}
+.watermark{position:fixed;inset:0;z-index:999;pointer-events:none;display:flex;
+  align-items:center;justify-content:center;overflow:hidden;}
+.watermark span{font-family:'Great Vibes',cursive;font-size:72px;color:rgba(27,58,92,.055);
+  transform:rotate(-28deg);white-space:nowrap;user-select:none;}
+.ans-box{border:1px solid rgba(27,58,92,.35);background:rgba(27,58,92,.05);
+  border-radius:14px;padding:16px 18px;}
+.ans-label{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:10px;}
+.fc-back{overflow-y:auto;}
+@media(max-width:520px){.brand-signature{font-size:32px}.watermark span{font-size:48px}}
 /* O.Nursing — QR-only: no copying, no printing */
 body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; }
-textarea{ -webkit-user-select:text; -moz-user-select:text; -ms-user-select:text; user-select:text; }
+textarea, input{ -webkit-user-select:text; -moz-user-select:text; -ms-user-select:text; user-select:text; }
 #print-note{ display:none; }
-@media print{ body *{ display:none !important; } #print-note{ display:block !important; text-align:center; font-size:16px; font-weight:700; color:#7c2d3e; margin-top:40%; } }
+@media print{ body *{ display:none !important; } #print-note{ display:block !important; text-align:center; font-size:16px; font-weight:700; color:#1B3A5C; margin-top:40%; } }
 
-/* flashcards + special sections (Module 2) */
-.fcard{border:1.5px solid #e5d5c8; background:#fff; border-radius:12px; padding:12px 14px; margin-top:10px; cursor:pointer;}
-.fcard:hover{border-color:var(--gold);}
-.fcard .fq{font-weight:700; font-size:16px; line-height:1.7; direction:ltr; text-align:left;}
-.fcard .ftap{font-size:12.5px; color:var(--mut); margin-top:6px;}
-.fcard .model{margin-top:10px;}
-h2.sec{font-size:17px; color:var(--burg); margin-top:20px; line-height:1.6;}
-h2.sec .en{font-size:13px; color:var(--mut); display:block; font-weight:500;}
+/* ---- HOME: two-column layout with sticky registration side panel (2026-11-26) ---- */
+#screen-home .wrap{max-width:1060px;}
+#home.home-layout{display:flex; gap:18px; align-items:flex-start;}
+#home .home-main{flex:1; min-width:0;}
+#tq-side{flex:0 0 264px; position:sticky; top:16px; background:var(--glass); border:1.5px solid var(--glass-brd); border-radius:var(--radius); padding:16px;}
+#tq-side .sel-count{display:block; margin-bottom:10px; text-align:center;}
+#tq-side #btn-start{width:100%;}
+#tq-side.hidden{display:none;}
+@media (max-width:860px){
+  #home.home-layout{flex-direction:column;}
+  #tq-side{position:static; flex:none; width:100%; order:-1; padding:12px 14px;}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand"><span class="star">✦</span> O<span class="dot">.</span>Nursing <span class="star">✦</span></div>
-    <div class="sub">بنك أسئلة — Module 2 • Growth and Development • تمريض الأطفال</div>
-    <div class="rule"></div>
-  </header>
 
-  <!-- HOME -->
-  <div id="home" class="card">
-    <h1>Module 2: Growth and Development<span class="en">Module 2 — Growth and Development of Children (Chapter 2)</span></h1>
-    <div class="meta">
-      <span class="pill">19 سؤال</span>
-      <span class="pill soft">اختيار من متعدد + صح وخطأ</span>
-      <span class="pill soft">متدرجة: سهل ← متوسط ← صعب</span>
-      <span class="pill soft">+ 6 بطاقات مراجعة مقالية</span>
-    </div>
-    <p style="margin-top:12px; font-size:14.5px; line-height:1.9;">19 سؤال محسوب (اختيار من متعدد + صح وخطأ) شاملة كل أفكار الموديول: تعريف النمو والتطور وأنواعهما، المبادئ الثمانية، الاتجاهات، العوامل المؤثرة، مراحل النمو، حديث الولادة والرضيع والدارج وما قبل المدرسة وسن المدرسة والمراهقة — مع <b>تلميح</b> لكل سؤال وشرح بعد الإجابة. تحت الاختبار هتلاقي <b>بطاقات المراجعة</b> (الأسئلة المقالية الستة) و<b>أسئلة Special O.Nursing</b> الـ 13 — إجاباتها في المذكرة بس.</p>
-    <div class="levels" id="levels">
-      <button class="lvl on" data-lvl="all">الكل (19)</button>
-      <button class="lvl" data-lvl="easy">سهل (15)</button>
-      <button class="lvl" data-lvl="med">متوسط (1)</button>
-      <button class="lvl" data-lvl="hard">صعب (3)</button>
-    </div>
-    <button class="btn" id="btn-start">ابدأ الأسئلة ←</button>
-    <button class="btn ghost hidden" id="btn-resume">كمّل من حيث توقفت</button>
-    <div class="small" id="home-stats"></div>
-  </div>
-
-  <!-- QUIZ -->
-  <div id="quiz" class="card hidden">
-    <div class="prog"><i id="prog-fill"></i></div>
-    <div class="qtop"><span id="q-count"></span><span id="q-badge"></span><span id="q-score"></span></div>
-    <div class="q" id="q-stem"></div>
-    <div id="q-body"></div>
-    <button class="hintbtn" id="btn-hint">💡 تلميح</button>
-    <div class="hint" id="q-hint"></div>
-    <div class="explain" id="q-explain"></div>
-    <div class="model" id="q-model"></div>
-    <button class="btn hidden" id="btn-next">السؤال التالي ←</button>
-    <button class="btn hidden" id="btn-finish">عرض النتيجة</button>
-  </div>
-
-  <!-- RESULTS -->
-  <div id="results" class="card hidden" style="text-align:center;">
-    <h1>النتيجة</h1>
-    <div class="score-ring">
-      <svg width="150" height="150" viewBox="0 0 150 150">
-        <circle cx="75" cy="75" r="65" fill="none" stroke="#eee" stroke-width="10"/>
-        <circle id="ring-fg" cx="75" cy="75" r="65" fill="none" stroke="#7C2D3E" stroke-width="10" stroke-linecap="round" stroke-dasharray="408" stroke-dashoffset="408"/>
-      </svg>
-      <div class="pct" id="res-pct">0%</div>
-    </div>
-    <div class="res-line" id="res-line"></div>
-    <table class="res" id="res-table"></table>
-    <button class="btn" id="btn-retry">إعادة الأسئلة</button>
-    <button class="btn ghost" id="btn-home">رجوع للموديول الثاني</button>
-  </div>
-
-
-  <!-- FLASHCARDS -->
-  <div id="flashcards" class="card">
-    <h1>بطاقات المراجعة — الأسئلة المقالية<span class="en">Flashcards — Written Questions Q20–Q25 (6 cards)</span></h1>
-    <p style="margin-top:12px; font-size:14.5px; line-height:1.9;">اضغط على أي بطاقة عشان تشوف الإجابة النموذجية — جاوب لنفسك الأول، وبعدين اكشف الإجابة وقارن. البطاقات دي مش محسوبة في النتيجة.</p>
-    <div id="fc-list"></div>
-  </div>
-
-  <!-- SPECIAL O.NURSING QUESTIONS -->
-  <div id="special" class="card">
-    <h1>Special O.Nursing Questions<span class="en">أسئلة خاصة — إجاباتها في المذكرة بس (Special Notes)</span></h1>
-    <p style="margin-top:12px; font-size:14.5px; line-height:1.9;">الـ 13 سؤال دي على نفس المحتوى العلمي للمذكرة — إجاباتها موجودة في المذكرة (الشرح الرئيسي أو الـ Special Notes). اضغط على أي بطاقة عشان تشوف الإجابة النموذجية — مش محسوبة في النتيجة.</p>
-    <div id="sp-list"></div>
-  </div>
-
-  <footer>O.Nursing • Dr: Abdullah Shawky<br>الأسئلة من كتاب تمريض الأطفال — الفصل الثاني: النمو والتطور (ص 13–37) وأسئلة الامتحانات<br><b style="color:#7c2d3e;">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</b></footer>
-  <div id="print-note">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</div>
+<div class="bg-pulse">
+  <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+    <g class="giant-target" transform="translate(200,400)">
+      <circle r="230" fill="#1B3A5C" opacity="0.04"/>
+      <circle r="230" fill="none" stroke="#1B3A5C" stroke-width="2" opacity="0.14"/>
+      <circle r="184" fill="#5B8DB8" opacity="0.05"/>
+      <circle r="184" fill="none" stroke="#5B8DB8" stroke-width="2" opacity="0.18"/>
+      <circle r="138" fill="#1B3A5C" opacity="0.05"/>
+      <circle r="138" fill="none" stroke="#1B3A5C" stroke-width="2" opacity="0.16"/>
+      <circle r="92" fill="#5B8DB8" opacity="0.06"/>
+      <circle r="92" fill="none" stroke="#5B8DB8" stroke-width="2" opacity="0.20"/>
+      <circle r="46" fill="#1B3A5C" opacity="0.06"/>
+      <circle r="46" fill="none" stroke="#1B3A5C" stroke-width="2" opacity="0.20"/>
+      <circle r="14" fill="#1B3A5C" opacity="0.35"/>
+      <g class="target-spin">
+        <circle r="255" fill="none" stroke="#5B8DB8" stroke-width="1.5" stroke-dasharray="4 14" opacity="0.20"/>
+      </g>
+    </g>
+  </svg>
 </div>
+
+<div class="top-strip">
+  <span class="dhikr" id="dhikr">سبحان الله وبحمده</span>
+  <span class="dua">لا تنسوا الدعاء لنا ولوالدينا — <b>بالتوفيق 🤲</b></span>
+</div>
+
+<div class="watermark"><span>O.Nursing</span></div>
+
+<!-- time-up card host (v2 snippet): FIRST .wrap in the document, OUTSIDE the
+     screens, so the card stays visible when the quiz screen is hidden on expiry -->
+<div class="wrap" id="tq-host"></div>
+
+<div class="app">
+  <div class="brand-signature">O.Nursing</div>
+  <div class="brand-sub">SPECIAL NOTES • MODULE 2</div>
+
+  <!-- =============== HOME =============== -->
+  <section id="screen-home" class="screen active">
+    <div class="wrap">
+      <div id="home" class="home-layout">
+      <aside class="tq-side" id="tq-side">
+        <span class="sel-count" id="sel-count">5 أقسام محددة</span>
+        <button class="btn-primary" id="btn-start">
+          ابدأ
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+      </aside>
+      <div class="home-main">
+        <div class="topbar">
+          <div class="brand">
+            <div class="brand-mark">🩺</div>
+            <div class="brand-text">
+              <b>Special Notes — Module 2</b>
+              <span>Growth and Development • تمريض الأطفال</span>
+            </div>
+          </div>
+          <button class="pill-btn" id="btn-reset-all">مسح كل التقدم</button>
+        </div>
+
+        <div class="hero">
+          <h1>Module 2: <span class="accent">Growth and Development</span></h1>
+          <p>Special Notes — Module 2 • تمريض الأطفال — اختبار موقوت (19 سؤال) + بطاقات مراجعة (55 بطاقة) — منها 36 من جولات Google Forms</p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-chip navy">
+            <div class="n" id="stat-total">19</div>
+            <div class="l">سؤال اختبار</div>
+          </div>
+          <div class="stat-chip sky">
+            <div class="n" id="stat-topics">55</div>
+            <div class="l">بطاقة مراجعة</div>
+          </div>
+          <div class="stat-chip green">
+            <div class="n" id="stat-known">0%</div>
+            <div class="l">بطاقات عارفها</div>
+          </div>
+        </div>
+
+        <div class="section-label">
+          <span>اختار الأقسام للبدء</span>
+          <button class="sel-all" id="btn-select-all">اختار الكل</button>
+        </div>
+
+        <div class="missed-bin" id="missed-bin">
+          <div><b>⭐ البطاقات اللي مش عارفها</b><span id="missed-count"></span></div>
+          <button class="pill-btn" id="btn-review-missed">مراجعة سريعة</button>
+        </div>
+
+        <div class="topic-list" id="topic-list"></div>
+
+        <div class="legend"><b>مصادر الأسئلة:</b> أسئلة من كتاب تمريض الأطفال وبنوك الامتحانات —
+          <span class="srctag">Special Notes</span> •
+          <span class="srctag special">Special O.Nursing Questions</span>
+        </div>
+
+        <div class="levels" id="levels">
+          <button class="lvl on" data-lvl="all">الكل (19)</button>
+          <button class="lvl" data-lvl="easy">سهل (15)</button>
+          <button class="lvl" data-lvl="med">متوسط (1)</button>
+          <button class="lvl" data-lvl="hard">صعب (3)</button>
+        </div>
+
+        <p style="margin-top:12px; font-size:14.5px; line-height:1.9;">19 سؤالًا محسوبًا في النتيجة (اختيار من متعدد + صح وخطأ، متدرجة من السهل للصعب) مع <b>تلميح</b> لكل سؤال وشرح بعد الإجابة. تحت الاختبار هتلاقي <b>بطاقات المراجعة</b> (الـ 6 أسئلة المقالية) و<b>أسئلة Special O.Nursing Questions</b>.</p>
+        <div class="small" id="home-stats"></div>
+        <button class="btn ghost hidden" id="btn-resume">كمّل من حيث توقفت</button>
+
+        <footer>O.Nursing • Dr: Abdullah Shawky<br>الأسئلة من كتاب تمريض الأطفال — Module 2 • Growth and Development<br><b>الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</b></footer>
+      </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- =============== SETTINGS =============== -->
+  <section id="screen-settings" class="screen">
+    <div class="wrap">
+      <div class="topbar">
+        <button class="pill-btn" id="btn-back-home">‹ رجوع للرئيسية</button>
+      </div>
+
+      <div class="hero" style="padding-top:6px;">
+        <h1 style="font-size:21px;">قبل ما تبدأ</h1>
+        <p id="settings-subtitle">ظبط إعدادات جلسة المذاكرة</p>
+      </div>
+
+      <div class="settings-card">
+        <div class="progress-summary">
+          <div class="ring-big">
+            <svg viewBox="0 0 56 56">
+              <circle class="bg-ring" cx="28" cy="28" r="24"/>
+              <circle class="fg-ring" id="settings-ring" cx="28" cy="28" r="24"/>
+            </svg>
+            <div class="pct" id="settings-pct">0%</div>
+          </div>
+          <div class="progress-text">
+            <b id="settings-progress-txt">0 من 0 بطاقة معروفة</b>
+            <span id="settings-progress-sub">التقدم المحفوظ لهذا الاختيار</span>
+          </div>
+          <button class="clear-progress" id="btn-clear-selection-progress">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/></svg>
+            امسح التقدم
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h3><span class="num">1</span> ابدأ بـ</h3>
+        <div class="opt-grid">
+          <div class="opt-btn active" data-group="scope" data-val="all">كل البطاقات</div>
+          <div class="opt-btn" data-group="scope" data-val="unknown">اللي مش عارفها بس</div>
+        </div>
+        <div class="queue-note" id="queue-note"></div>
+      </div>
+
+      <div class="settings-card">
+        <h3><span class="num">2</span> ترتيب البطاقات</h3>
+        <div class="opt-grid">
+          <div class="opt-btn active" data-group="shuffle" data-val="off">بالترتيب</div>
+          <div class="opt-btn" data-group="shuffle" data-val="on">عشوائي 🔀</div>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h3><span class="num">3</span> إعادة عرض البطاقة الغلط</h3>
+        <div class="opt-grid">
+          <div class="opt-btn active" data-group="requeue" data-val="none">من غير إعادة</div>
+          <div class="opt-btn" data-group="requeue" data-val="time">بعد مدة معينة</div>
+          <div class="opt-btn" data-group="requeue" data-val="end" style="grid-column:1/3;">بعد ما البطاقات تخلص</div>
+        </div>
+        <div class="time-row disabled" id="requeue-time-row">
+          <div class="time-chip" data-mins="1">1 دقيقة</div>
+          <div class="time-chip active" data-mins="3">3 دقايق</div>
+          <div class="time-chip" data-mins="5">5 دقايق</div>
+          <div class="time-chip" data-mins="10">10 دقايق</div>
+        </div>
+      </div>
+
+      <div style="height:100px;"></div>
+    </div>
+
+    <div class="floating-bar">
+      <div class="wrap">
+        <button class="btn-primary" id="btn-start-study" style="width:100%;">
+          ابدأ المذاكرة 🩺
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== STUDY (flashcards) =============== -->
+  <section id="screen-study" class="screen">
+    <div class="wrap" style="flex:1; display:flex; flex-direction:column;">
+      <div class="study-header">
+        <div class="exit-btn" id="btn-exit-study">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </div>
+        <div class="qbar-track"><div class="qbar-fill" id="qbar-fill"></div></div>
+        <div class="qcounter" id="qcounter">1 / 1</div>
+      </div>
+
+      <div class="card-meta">
+        <span class="card-sec" id="card-sec">SECTION</span>
+        <span class="ext-star hidden" id="card-ext">★ تكملة من خارج الملف</span>
+        <span class="review-badge hidden" id="card-review">🔁 مراجعة</span>
+        <span class="known-badge hidden" id="card-known">✓ عارفها</span>
+      </div>
+
+      <div class="flashcard" id="flashcard">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="qnum" id="fc-qnum">Q1</div>
+            <div class="qtitle" id="fc-qtitle">Question</div>
+            <div class="fc-src" id="fc-src"></div>
+            <div class="tap-hint">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M4 10a8 8 0 0114-5M20 14a8 8 0 01-14 5"/></svg>
+              دوس على الكارت عشان تشوف الإجابة
+            </div>
+          </div>
+          <div class="fc-face fc-back" id="fc-answer"></div>
+        </div>
+      </div>
+
+      <div class="mark-row hidden" id="mark-row">
+        <button class="mark-btn dunno" id="btn-dunno">✗ لسه مش عارفها</button>
+        <button class="mark-btn know" id="btn-know">✓ عارفها</button>
+      </div>
+
+      <div class="study-nav">
+        <button class="nav-btn" id="btn-prev">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+          اللي قبله
+        </button>
+        <button class="nav-btn" id="btn-shuffle" title="خلط البطاقات المتبقية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          خلط
+        </button>
+        <button class="nav-btn" id="btn-next-card">
+          اللي بعده
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== SUMMARY (flashcards) =============== -->
+  <section id="screen-summary" class="screen">
+    <div class="wrap">
+      <div class="topbar">
+        <button class="pill-btn" id="btn-summary-exit">‹ خروج</button>
+      </div>
+
+      <div class="results-hero">
+        <div class="results-ring">
+          <svg viewBox="0 0 150 150">
+            <circle class="bg-ring" cx="75" cy="75" r="65"/>
+            <circle class="fg-ring" id="results-ring" cx="75" cy="75" r="65"/>
+          </svg>
+          <div class="pct-big">
+            <b id="results-pct">0%</b>
+            <span>نسبة البطاقات اللي عارفها</span>
+          </div>
+        </div>
+        <h2 id="results-title">خلصت الجلسة 🎉</h2>
+        <p id="results-sub">راجع البطاقات اللي لسه مش عارفها تحت</p>
+      </div>
+
+      <div class="results-stats">
+        <div class="rstat known">
+          <div class="n" id="results-known">0</div>
+          <div class="l">عارفها</div>
+        </div>
+        <div class="rstat unknown">
+          <div class="n" id="results-unknown">0</div>
+          <div class="l">مش عارفها</div>
+        </div>
+        <div class="rstat">
+          <div class="n" id="results-total">0</div>
+          <div class="l">إجمالي</div>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button class="nav-btn" id="btn-retry-unknown">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M4 10a8 8 0 0114-5M20 14a8 8 0 01-14 5"/></svg>
+          ذاكر اللي مش عارفها
+        </button>
+        <button class="nav-btn" id="btn-go-home-2">🏠 الرئيسية</button>
+      </div>
+
+      <div class="review-section">
+        <h3>البطاقات اللي لسه مش عارفها — دوس عشان تشوف الإجابة</h3>
+        <div id="review-list"></div>
+      </div>
+
+      <div class="footer-credit">O.Nursing • Dr. Abdullah Shawky</div>
+    </div>
+  </section>
+
+  <!-- =============== QUIZ (scored MCQ + True/False, same flip-card design) =============== -->
+  <section id="quiz" class="screen">
+    <div class="wrap" style="flex:1; display:flex; flex-direction:column;">
+      <div class="study-header">
+        <div class="exit-btn" id="btn-quiz-exit">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </div>
+        <div class="qbar-track"><div class="qbar-fill" id="prog-fill"></div></div>
+        <div class="qcounter" id="q-count">1 / 30</div>
+      </div>
+
+      <div class="card-meta">
+        <span class="card-sec" id="quiz-sec">MCQ</span>
+        <span id="q-badge"></span>
+        <span class="qcounter" id="q-score">صح: 0 / 0</span>
+      </div>
+
+      <div class="flashcard quiz-card" id="quiz-card">
+        <div class="fc-inner" id="quiz-inner">
+          <div class="fc-face fc-front quiz-front">
+            <div class="qnum" id="quiz-qnum">M4</div>
+            <div class="q" id="q-stem"></div>
+            <div class="qsrc" id="q-src"></div>
+            <div id="q-body"></div>
+            <button class="hintbtn" id="btn-hint">💡 تلميح</button>
+            <div class="hint" id="q-hint"></div>
+            <div class="tap-hint">اختار إجابة — وبعدها الكارت هيتقلب ويظهر الشرح</div>
+          </div>
+          <div class="fc-face fc-back quiz-back">
+            <div class="ans-box">
+              <div class="ans-label">الشرح</div>
+              <div class="explain" id="q-explain"></div>
+              <div class="model" id="q-model"></div>
+            </div>
+            <div class="tap-hint">اضغط على الكارت للرجوع للسؤال</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="study-nav">
+        <button class="nav-btn hidden" id="btn-next">السؤال التالي ←</button>
+        <button class="nav-btn hidden" id="btn-finish">عرض النتيجة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== RESULTS (scored) =============== -->
+  <section id="results" class="screen">
+    <div class="wrap">
+      <div class="topbar">
+        <button class="pill-btn" id="btn-home">‹ رجوع للموديول الأول</button>
+      </div>
+
+      <div class="results-hero">
+        <div class="results-ring">
+          <svg viewBox="0 0 150 150">
+            <circle class="bg-ring" cx="75" cy="75" r="65"/>
+            <circle class="fg-ring" id="ring-fg" cx="75" cy="75" r="65" stroke-dasharray="408" stroke-dashoffset="408"/>
+          </svg>
+          <div class="pct-big">
+            <b id="res-pct">0%</b>
+            <span>النتيجة</span>
+          </div>
+        </div>
+        <h2>النتيجة</h2>
+        <div class="res-line" id="res-line"></div>
+      </div>
+
+      <table class="res" id="res-table"></table>
+
+      <div class="results-actions" style="margin-top:16px;">
+        <button class="nav-btn" id="btn-retry">إعادة الأسئلة</button>
+      </div>
+
+      <div class="footer-credit">O.Nursing • Dr. Abdullah Shawky</div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B3A5C"/>
+      <stop offset="100%" stop-color="#5B8DB8"/>
+    </linearGradient>
+    <linearGradient id="ringGradBig" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B3A5C"/>
+      <stop offset="100%" stop-color="#5B8DB8"/>
+    </linearGradient>
+  </defs>
+</svg>
+<div id="print-note">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</div>
 
 <script>
 const QUESTIONS = [
@@ -486,171 +1077,8 @@ const QUESTIONS = [
   "explain": "The school-age problems from the book (pp. 34–35): school phobia, learning difficulties, behavioral problems (lying, stealing, cheating), nutritional, communicable diseases, dental and skeletal problems."
  }
 ];
-</script>
-
-<script>
-const LVL = {easy:"سهل", med:"متوسط", hard:"صعب"};
-const LVLCLS = {easy:"easy", med:"med", hard:"hard"};
-const KEY = "onursing_pediatrics_module2_progress_v1";
-let selectedLvl = "all";
-let queue = [], idx = 0, score = 0, answered = 0, results = [];
-let levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
-let locked = false;
-
-function $(id){ return document.getElementById(id); }
-function loadProg(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
-function saveProg(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
-
-function refreshHome(){
-  const p = loadProg();
-  const done = p.done || {}, correct = p.correct || {};
-  const n = Object.keys(done).length;
-  const c = Object.keys(correct).length;
-  $("home-stats").textContent = n ? ("تقدّمك: أجبت على " + n + " سؤال من 19 — إجابات صحيحة: " + c + (p.best!=null ? (" • أفضل نتيجة: " + p.best + "%") : "")) : "ابدأ من السهل وتدرّج — كل سؤال معه تلميح وشرح.";
-  $("btn-resume").classList.toggle("hidden", !n || n>=19);
-}
-document.querySelectorAll("#levels .lvl").forEach(b=>{
-  b.addEventListener("click", ()=>{
-    document.querySelectorAll("#levels .lvl").forEach(x=>x.classList.remove("on"));
-    b.classList.add("on"); selectedLvl = b.dataset.lvl;
-  });
-});
-$("btn-start").addEventListener("click", ()=>startQuiz(false));
-$("btn-resume").addEventListener("click", ()=>startQuiz(true));
-
-function buildQueue(resume){
-  let pool = QUESTIONS.filter(q => q.type!=="written" && (selectedLvl==="all" || q.level===selectedLvl));
-  if(resume){
-    const p = loadProg(); const done = p.done || {};
-    pool = pool.filter(q => !done[q.id]);
-    if(!pool.length){ pool = QUESTIONS.filter(q => q.type!=="written" && (selectedLvl==="all" || q.level===selectedLvl)); }
-  }
-  return pool.slice();
-}
-function startQuiz(resume){
-  queue = buildQueue(resume); idx = 0; score = 0; answered = 0; results = [];
-  levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
-  queue.forEach(q=>{ if(q.type!=="written") levelStats[q.level].t++; });
-  $("home").classList.add("hidden"); $("results").classList.add("hidden"); $("quiz").classList.remove("hidden");
-  renderQ();
-}
-function cur(){ return queue[idx]; }
-function renderQ(){
-  const q = cur(); locked = false;
-  $("prog-fill").style.width = (idx/queue.length*100) + "%";
-  $("q-count").textContent = "سؤال " + (idx+1) + " من " + queue.length;
-  $("q-badge").innerHTML = '<span class="badge '+LVLCLS[q.level]+'">'+LVL[q.level]+'</span>';
-  $("q-score").textContent = "صح: " + score + " / " + answered;
-  $("q-stem").innerHTML = q.q + (q.ar ? '<span class="ar-note">'+q.ar+'</span>' : "");
-  $("q-hint").classList.remove("show"); $("q-hint").textContent = q.hint || "";
-  $("btn-hint").style.display = q.hint ? "" : "none";
-  const ex = $("q-explain"); ex.classList.remove("show","ok","no"); ex.innerHTML = "";
-  const mo = $("q-model"); mo.classList.remove("show"); mo.textContent = "";
-  $("btn-next").classList.add("hidden"); $("btn-finish").classList.add("hidden");
-  const body = $("q-body"); body.innerHTML = "";
-  if(q.type === "mcq"){
-    const box = document.createElement("div"); box.className = "opts";
-    q.options.forEach((op,i)=>{
-      const b = document.createElement("button"); b.className = "opt"; b.textContent = op;
-      b.addEventListener("click", ()=>answerMcq(i, b)); box.appendChild(b);
-    });
-    body.appendChild(box);
-  } else if(q.type === "tf"){
-    const box = document.createElement("div"); box.className = "tf";
-    [["True", true], ["False", false]].forEach(([label, val])=>{
-      const b = document.createElement("button"); b.className = "opt"; b.textContent = label;
-      b.addEventListener("click", ()=>answerTf(val, b)); box.appendChild(b);
-    });
-    body.appendChild(box);
-  } else if(q.type === "written"){
-    const ta = document.createElement("textarea"); ta.placeholder = "اكتب إجابتك هنا…";
-    body.appendChild(ta);
-    const b = document.createElement("button"); b.className = "btn"; b.textContent = "أظهر الإجابة النموذجية";
-    b.addEventListener("click", ()=>{
-      if(locked) return; locked = true;
-      mo.textContent = q.model; mo.classList.add("show");
-      ex.innerHTML = "<b>الشرح:</b> " + q.explain; ex.classList.add("show","ok");
-      b.disabled = true; showNav();
-    });
-    body.appendChild(b);
-  }
-}
-$("btn-hint").addEventListener("click", ()=>{ $("q-hint").classList.toggle("show"); });
-function markProgress(id, ok){
-  const p = loadProg(); p.done = p.done || {}; p.correct = p.correct || {};
-  p.done[id] = true; if(ok) p.correct[id] = true; saveProg(p);
-}
-function finishAnswer(ok){
-  answered++; if(ok) score++;
-  markProgress(cur().id, ok);
-  results.push({id:cur().id, ok:ok});
-  $("q-score").textContent = "صح: " + score + " / " + answered;
-  showNav();
-}
-function showNav(){
-  if(idx < queue.length-1){ $("btn-next").classList.remove("hidden"); }
-  else { $("btn-finish").classList.remove("hidden"); }
-}
-function answerMcq(i, btn){
-  if(locked) return; locked = true;
-  const q = cur(); const ok = (i === q.correct);
-  document.querySelectorAll("#q-body .opt").forEach((el, j)=>{
-    el.disabled = true;
-    if(j === q.correct) el.classList.add("correct");
-    if(j === i && !ok) el.classList.add("wrong");
-  });
-  const ex = $("q-explain");
-  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + q.options[q.correct] + "</b><br>") + q.explain;
-  ex.classList.add("show", ok ? "ok" : "no");
-  finishAnswer(ok);
-}
-function answerTf(val, btn){
-  if(locked) return; locked = true;
-  const q = cur(); const ok = (val === q.correct);
-  document.querySelectorAll("#q-body .opt").forEach(el=>{
-    el.disabled = true;
-    const v = el.textContent === "True";
-    if(v === q.correct) el.classList.add("correct");
-    if(el === btn && !ok) el.classList.add("wrong");
-  });
-  const ex = $("q-explain");
-  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + (q.correct ? "True" : "False") + "</b><br>") + q.explain;
-  ex.classList.add("show", ok ? "ok" : "no");
-  finishAnswer(ok);
-}
-$("btn-next").addEventListener("click", ()=>{ idx++; renderQ(); });
-$("btn-finish").addEventListener("click", showResults);
-function showResults(){
-  $("quiz").classList.add("hidden"); $("results").classList.remove("hidden");
-  const total = results.length || 1;
-  const pct = Math.round(score/total*100);
-  $("res-pct").textContent = pct + "%";
-  const ring = $("ring-fg");
-  ring.style.strokeDashoffset = 408 - (408*pct/100);
-  const p = loadProg(); if(p.best==null || pct > p.best){ p.best = pct; saveProg(p); }
-  let msg = pct>=90 ? "ممتاز! الموضوع ده بقى في جيبك." : pct>=70 ? "كويس جداً — راجع الغلطات وهتبقى ممتاز." : pct>=50 ? "بداية كويسة — راجع الشرح والغلطات وحاول تاني." : "محتاج مراجعة — ارجع للشرح في الملف وحاول تاني.";
-  $("res-line").innerHTML = "أجبت صح على <b>" + score + "</b> من <b>" + total + "</b> سؤال<br>" + msg;
-  let rows = "<tr><th>المستوى</th><th>صح</th><th>من</th></tr>";
-  const agg = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
-  results.forEach(r=>{ const q = QUESTIONS.find(x=>x.id===r.id); if(!q) return; agg[q.level].t++; if(r.ok) agg[q.level].c++; });
-  ["easy","med","hard"].forEach(l=>{ if(agg[l].t) rows += "<tr><td>"+LVL[l]+"</td><td>"+agg[l].c+"</td><td>"+agg[l].t+"</td></tr>"; });
-  $("res-table").innerHTML = rows;
-}
-$("btn-retry").addEventListener("click", ()=>startQuiz(false));
-$("btn-home").addEventListener("click", ()=>{
-  $("results").classList.add("hidden"); $("home").classList.remove("hidden"); refreshHome();
-});
-
-/* O.Nursing — QR-only protection: block copying, right-click, printing */
-document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
-document.addEventListener("copy", function(e){ e.preventDefault(); });
-document.addEventListener("cut", function(e){ e.preventDefault(); });
-document.addEventListener("dragstart", function(e){ e.preventDefault(); });
-document.addEventListener("keydown", function(e){
-  if((e.ctrlKey || e.metaKey) && ["c","x","u","s","p","a"].indexOf(e.key.toLowerCase()) !== -1){ e.preventDefault(); }
-});
-
-const SPECIAL = [
+const AM_MCQ = [];;
+const AM_QA = [
  {
   "id": "S1",
   "q": "Which comes first in development, gross motor skills or fine motor skills? Give one example.",
@@ -717,31 +1145,579 @@ const SPECIAL = [
   "a": "Respond to the signal of need when the newborn cries. Allowing the infant to signal a need lets him control his environment and communicate more deliberately, while responding to the need develops trust."
  }
 ];
-function esc(s){ const d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
-function renderFlashcards(){
-  const list = $("fc-list"); if(!list) return;
-  QUESTIONS.filter(q=>q.type==="written").forEach(q=>{
-    const c = document.createElement("div"); c.className = "fcard";
-    c.innerHTML = '<div class="fq">'+esc(q.q)+'</div><div class="ftap">اضغط لعرض الإجابة النموذجية</div><div class="model"></div>';
-    c.querySelector(".model").textContent = q.model;
-    c.addEventListener("click", ()=>{ c.querySelector(".model").classList.toggle("show"); });
-    list.appendChild(c);
-  });
-}
-function renderSpecial(){
-  const list = $("sp-list"); if(!list) return;
-  SPECIAL.forEach(item=>{
-    const c = document.createElement("div"); c.className = "fcard";
-    c.innerHTML = '<div class="fq">'+esc(item.q)+'</div><div class="ftap">اضغط لعرض الإجابة النموذجية</div><div class="model"></div>';
-    c.querySelector(".model").textContent = item.a;
-    c.addEventListener("click", ()=>{ c.querySelector(".model").classList.toggle("show"); });
-    list.appendChild(c);
-  });
-}
-renderFlashcards();
-renderSpecial();
 
-refreshHome();
+/* ================= shared helpers ================= */
+function $(id){ return document.getElementById(id); }
+function scrollTop(){ try{ window.scrollTo(0,0); }catch(e){} }
+function esc(s){ const d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+function srcTag(src, special){
+  return '<span class="srctag' + (special ? ' special' : '') + '">المصدر: ' + esc(src) + '</span>';
+}
+
+/* ================= screens ================= */
+const SCREENS = {'home':'screen-home','settings':'screen-settings','study':'screen-study',
+                 'summary':'screen-summary','quiz':'quiz','results':'results'};
+function showScreen(name){
+  Object.keys(SCREENS).forEach(k=>{
+    const el = $(SCREENS[k]);
+    if(!el) return;
+    const on = (k === name);
+    el.classList.toggle('active', on);
+    el.classList.toggle('hidden', !on);
+  });
+  if(name === 'home'){ const h = $('home'); if(h) h.classList.remove('hidden'); }
+  scrollTop();
+}
+
+/* ================= toast + rotating dhikr ================= */
+const DHIKR = ['سبحان الله وبحمده','سبحان الله العظيم','اللهم صل وسلم على سيدنا محمد'];
+let dhIdx = 0;
+setInterval(() => {
+  const el = $('dhikr');
+  if(!el) return;
+  el.classList.add('fade');
+  setTimeout(() => { dhIdx = (dhIdx+1) % DHIKR.length; el.textContent = DHIKR[dhIdx]; el.classList.remove('fade'); }, 450);
+}, 4000);
+let toastTimer = null;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function ringSet(el, pct){
+  const C = 2 * Math.PI * 24;
+  el.style.strokeDasharray = C;
+  el.style.strokeDashoffset = C * (1 - pct/100);
+}
+function ringSetBig(el, r, pct){
+  const C = 2 * Math.PI * r;
+  el.style.strokeDasharray = C;
+  el.style.strokeDashoffset = C * (1 - pct/100);
+}
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+}
+
+/* ================= flashcard data (from QUESTIONS + AM arrays) ================= */
+const FC_KNOWN_KEY = 'onursing_ped_m2_fc_known_v1';
+const FC_MISSED_KEY = 'onursing_ped_m2_fc_missed_v1';
+let fcKnown = new Set(JSON.parse(localStorage.getItem(FC_KNOWN_KEY) || '[]'));
+let fcMissed = new Set(JSON.parse(localStorage.getItem(FC_MISSED_KEY) || '[]'));
+function saveFcKnown(){ try{ localStorage.setItem(FC_KNOWN_KEY, JSON.stringify([...fcKnown])); }catch(e){} }
+function saveFcMissed(){ try{ localStorage.setItem(FC_MISSED_KEY, JSON.stringify([...fcMissed])); }catch(e){} }
+
+/* Google Forms Rounds (owner order 2026-11-26): one flashcard group per
+   published Form round, extracted read-only from the live Forms
+   (Name field + page breaks skipped, Form order kept, no cross-round
+   dedup). Front: question + options; back: correct answer + the Form's
+   own feedback. src per card = its round label. */
+const ROUNDS_DATA = {"module":2,"total":36,"groups":[{"label":"M2 Form","name":"M2 Form — 36 questions","trueCount":36,"cards":[{"id":"m2f-01","q":"Growth is increase in physical size of the whole body or any of its parts.","options":["True","False"],"correct":0,"corrects":[0],"explain":"Growth is increase in physical size of the whole or any of its parts; it results from increase in the number of cells of different organs.","explainWrong":"Growth is increase in physical size of the whole or any of its parts; it results from increase in the number of cells of different organs.","src":"M2 Form"},{"id":"m2f-02","q":"Types of development include all of the following EXCEPT:","options":["Motor","Social","Physical","Emotional"],"correct":2,"corrects":[2],"explain":"Types of development are motor, intellectual (cognitive), social and emotional development. Physical is a type of growth, not development.","explainWrong":"Types of development are motor, intellectual (cognitive), social and emotional development. Physical is a type of growth, not development.","src":"M2 Form"},{"id":"m2f-03","q":"Development proceeds from general to specific.","options":["True","False"],"correct":0,"corrects":[0],"explain":"General to specific: development proceeds from simple to complex function and activities.","explainWrong":"General to specific: development proceeds from simple to complex function and activities.","src":"M2 Form"},{"id":"m2f-04","q":"The preschooler develops a sense of:","options":["Trust vs mistrust","Autonomy vs shame and doubt","Initiative vs guilt","Industry vs inferiority"],"correct":2,"corrects":[2],"explain":"Preschool stage: initiative vs guilt. Trust vs mistrust is infancy; autonomy vs shame and doubt is toddler; industry vs inferiority is school age.","explainWrong":"Preschool stage: initiative vs guilt. Trust vs mistrust is infancy; autonomy vs shame and doubt is toddler; industry vs inferiority is school age.","src":"M2 Form"},{"id":"m2f-05","q":"Which stage comes immediately after infancy?","options":["Neonatal stage","Toddler stage","Preschool stage","School stage"],"correct":1,"corrects":[1],"explain":"Stages in order: prenatal, neonatal, infancy, toddler (1 to 3 years), preschool, school, adolescence.","explainWrong":"Stages in order: prenatal, neonatal, infancy, toddler (1 to 3 years), preschool, school, adolescence.","src":"M2 Form"},{"id":"m2f-06","q":"Prenatal period is from conception to birth.","options":["True","False"],"correct":0,"corrects":[0],"explain":"Prenatal period: from conception to birth (germinal: conception to ~2 weeks; embryonic: 2–8 weeks; fetal: 8–40 weeks).","explainWrong":"Prenatal period: from conception to birth (germinal: conception to ~2 weeks; embryonic: 2–8 weeks; fetal: 8–40 weeks).","src":"M2 Form"},{"id":"m2f-07","q":"Neonatal stage is from birth to 1 month.","options":["True","False"],"correct":0,"corrects":[0],"explain":"Neonatal (newborn) stage: the first 4 weeks, i.e. the first month of life (birth to 1 month).","explainWrong":"Neonatal (newborn) stage: the first 4 weeks, i.e. the first month of life (birth to 1 month).","src":"M2 Form"},{"id":"m2f-08","q":"Infancy stage is from birth to 12 months.","options":["True","False"],"correct":1,"corrects":[1],"explain":"Infancy stage is from 1 month to 12 months — it starts at the end of the first month, not at birth.","explainWrong":"Infancy stage is from 1 month to 12 months — it starts at the end of the first month, not at birth.","src":"M2 Form"},{"id":"m2f-09","q":"Toddler stage is:","options":["Birth to 1 month","1 month to 12 months","1 to 3 years","3 to less than 6 years"],"correct":2,"corrects":[2],"explain":"Toddler stage is between 1 to 3 years of age.","explainWrong":"Toddler stage is between 1 to 3 years of age.","src":"M2 Form"},{"id":"m2f-10","q":"Preschool stage is:","options":["1 to 3 years","3 to less than 6 years","6 to less than 12 years","12 to approximately 18 years"],"correct":1,"corrects":[1],"explain":"Preschool stage: from 3 to less than 6 years.","explainWrong":"Preschool stage: from 3 to less than 6 years.","src":"M2 Form"},{"id":"m2f-11","q":"School stage is from 6 to less than 12 years.","options":["True","False"],"correct":0,"corrects":[0],"explain":"School stage: from 6 to less than 12 years.","explainWrong":"School stage: from 6 to less than 12 years.","src":"M2 Form"},{"id":"m2f-12","q":"Adolescence stage is from 12 to approximately 18 years.","options":["True","False"],"correct":0,"corrects":[0],"explain":"Adolescence stage: from 12 to approximately 18 years.","explainWrong":"Adolescence stage: from 12 to approximately 18 years.","src":"M2 Form"},{"id":"m2f-13","q":"Normal weight of the newborn is:","options":["1.5–2.5 kg","2.700–4 kg","4–5 kg","5–6 kg"],"correct":1,"corrects":[1],"explain":"Physical growth of the newborn: weight 2.700–4 kg; length boys average 50 cm, girls 49 cm; head circumference 33–35 cm.","explainWrong":"Physical growth of the newborn: weight 2.700–4 kg; length boys average 50 cm, girls 49 cm; head circumference 33–35 cm.","src":"M2 Form"},{"id":"m2f-14","q":"Caput succedaneum is a swelling or edema of the presenting part of the skull.","options":["True","False"],"correct":0,"corrects":[0],"explain":"Caput succedaneum: swelling or edema of the presenting part of the skull due to pressure during labour, leading to accumulation of fluids; it disappears by the third day.","explainWrong":"Caput succedaneum: swelling or edema of the presenting part of the skull due to pressure during labour, leading to accumulation of fluids; it disappears by the third day.","src":"M2 Form"},{"id":"m2f-15","q":"Cephalohematoma is:","options":["Swelling or edema of the presenting part of the skull","Accumulation of blood between the periosteum and the flat bone of the skull","A cheese-like, yellowish-white substance covering the newborn's skin","Fine hair over the newborn's body"],"correct":1,"corrects":[1],"explain":"Cephalohematoma: accumulation of blood between the periosteum (membrane covering the surface of the bone) and the flat bone of the skull; it disappears after a few weeks.","explainWrong":"Cephalohematoma: accumulation of blood between the periosteum (membrane covering the surface of the bone) and the flat bone of the skull; it disappears after a few weeks.","src":"M2 Form"},{"id":"m2f-16","q":"Normal pulse rate of the newborn is:","options":["80–130 b/min","70–80 b/min","80–100 b/min","100–160 b/min"],"correct":3,"corrects":[3],"explain":"Vital signs of the newborn: temperature 36.3–37.2 °C; heart rate 100–160 b/min; respiration 30–60 c/min.","explainWrong":"Vital signs of the newborn: temperature 36.3–37.2 °C; heart rate 100–160 b/min; respiration 30–60 c/min.","src":"M2 Form"},{"id":"m2f-17","q":"The Apgar score rates 5 signs:","options":["Respiratory effort","Muscle tone and heart rate","Reflexes and skin color","All of the above"],"correct":3,"corrects":[3],"explain":"The Apgar score rates 5 signs, each 0, 1 or 2 (total 0–10): heart rate, respiratory effort, muscle tone, reflex irritability and color (book p.21 figure).","explainWrong":"The Apgar score rates 5 signs, each 0, 1 or 2 (total 0–10): heart rate, respiratory effort, muscle tone, reflex irritability and color (book p.21 figure).","src":"M2 Form"},{"id":"m2f-18","q":"At birth, the head circumference is more than the chest circumference.","options":["True","False"],"correct":0,"corrects":[0],"explain":"At birth the chest (30.5–33 cm) is usually 2–3 cm less than the head (33–35 cm), so the head is larger than the chest at birth.","explainWrong":"At birth the chest (30.5–33 cm) is usually 2–3 cm less than the head (33–35 cm), so the head is larger than the chest at birth.","src":"M2 Form"},{"id":"m2f-19","q":"The nurse can assess growth through measurement of head circumference, thoracic diameter, weight and height.","options":["True","False"],"correct":0,"corrects":[0],"explain":"The nurse can assess growth through measurement of head circumference, thoracic diameter, weight and height, and observation for closure of the fontanel and teeth eruption.","explainWrong":"The nurse can assess growth through measurement of head circumference, thoracic diameter, weight and height, and observation for closure of the fontanel and teeth eruption.","src":"M2 Form"},{"id":"m2f-20","q":"The infant doubles birth weight by 4–5 months of age.","options":["True","False"],"correct":0,"corrects":[0],"explain":"The infant doubles birth weight by 4–5 months and triples it by 10–12 months of age.","explainWrong":"The infant doubles birth weight by 4–5 months and triples it by 10–12 months of age.","src":"M2 Form"},{"id":"m2f-21","q":"Eruption of the teeth starts by:","options":["3–4 months","5–6 months","7–9 months","10–12 months"],"correct":1,"corrects":[1],"explain":"Dentition: eruption of teeth starts by 5–6 months of age; the teeth are called milky, deciduous or temporary teeth.","explainWrong":"Dentition: eruption of teeth starts by 5–6 months of age; the teeth are called milky, deciduous or temporary teeth.","src":"M2 Form"},{"id":"m2f-22","q":"Which of the following is a need of the infant?","options":["Graded independence","Learning language","Love and security","Elimination control"],"correct":2,"corrects":[2],"explain":"Needs of the infant: love and security, feeding, sucking pleasure, warmth and comfort, sensory stimulation. Graded independence, learning language and elimination control are toddler needs.","explainWrong":"Needs of the infant: love and security, feeding, sucking pleasure, warmth and comfort, sensory stimulation. Graded independence, learning language and elimination control are toddler needs.","src":"M2 Form"},{"id":"m2f-23","q":"Normal pulse rate in the toddler stage is:","options":["80–130 b/min","70–80 b/min","80–100 b/min","100–160 b/min"],"correct":0,"corrects":[0],"explain":"Toddler vital signs: pulse 80–130 beats/min (average 110/min); respiration 20–30 c/min; blood pressure 99/64 mmHg.","explainWrong":"Toddler vital signs: pulse 80–130 beats/min (average 110/min); respiration 20–30 c/min; blood pressure 99/64 mmHg.","src":"M2 Form"},{"id":"m2f-24","q":"A child of 2.5 years is expected to have how many teeth?","options":["16 teeth","20 teeth","30 teeth","32 teeth"],"correct":1,"corrects":[1],"explain":"Teething: by 2 years the primary dentition is 16 teeth, and 20 teeth by 30 months (2½ years).","explainWrong":"Teething: by 2 years the primary dentition is 16 teeth, and 20 teeth by 30 months (2½ years).","src":"M2 Form"},{"id":"m2f-25","q":"The child can run well at:","options":["15 months","18 months","24 months","30 months"],"correct":2,"corrects":[2],"explain":"Toddler motor development: at 24 months (2 years) the child runs well and builds a tower of 6–7 blocks.","explainWrong":"Toddler motor development: at 24 months (2 years) the child runs well and builds a tower of 6–7 blocks.","src":"M2 Form"},{"id":"m2f-26","q":"Toilet training is a major task of the toddler child.","options":["True","False"],"correct":0,"corrects":[0],"explain":"Toilet training is a major task of the toddler; daytime control of bladder and bowel is achieved by 24–30 months.","explainWrong":"Toilet training is a major task of the toddler; daytime control of bladder and bowel is achieved by 24–30 months.","src":"M2 Form"},{"id":"m2f-27","q":"The toddler needs how many calories per day?","options":["1000 cal/day","1100 cal/day","1300 cal/day","1400 cal/day"],"correct":2,"corrects":[2],"explain":"The toddler needs 1300 calories/day.","explainWrong":"The toddler needs 1300 calories/day.","src":"M2 Form"},{"id":"m2f-28","q":"Accidents are the major cause of death in children.","options":["True","False"],"correct":0,"corrects":[0],"explain":"Accidents are the major cause of death in children; toddlers are at greatest risk for accidental ingestions.","explainWrong":"Accidents are the major cause of death in children; toddlers are at greatest risk for accidental ingestions.","src":"M2 Form"},{"id":"m2f-29","q":"The child doubles birth length by:","options":["2–3 years","4–5 years","5–6 years","7–8 years"],"correct":1,"corrects":[1],"explain":"The child doubles birth length by 4–5 years of age and triples birth length by about age 13.","explainWrong":"The child doubles birth length by 4–5 years of age and triples birth length by about age 13.","src":"M2 Form"},{"id":"m2f-30","q":"The child at 3 years asks why, while at 5 years asks for the meaning of words.","options":["True","False"],"correct":0,"corrects":[0],"explain":"Preschool language: at 3 years the child asks why; at 5 years he asks for the meaning of words.","explainWrong":"Preschool language: at 3 years the child asks why; at 5 years he asks for the meaning of words.","src":"M2 Form"},{"id":"m2f-31","q":"The preschool child sleeps 11 to 13 hours per day.","options":["True","False"],"correct":0,"corrects":[0],"explain":"The preschool child sleeps 11 to 13 hours per day; most preschool children need an afternoon nap until age 5.","explainWrong":"The preschool child sleeps 11 to 13 hours per day; most preschool children need an afternoon nap until age 5.","src":"M2 Form"},{"id":"m2f-32","q":"Permanent teeth start erupting at 6 years.","options":["True","False"],"correct":0,"corrects":[0],"explain":"Permanent teeth erupt starting from 6 years of age.","explainWrong":"Permanent teeth erupt starting from 6 years of age.","src":"M2 Form"},{"id":"m2f-33","q":"During school age, speech proceeds from egocentric to social.","options":["True","False"],"correct":0,"corrects":[0],"explain":"During school age, speech proceeds from egocentric to social speech.","explainWrong":"During school age, speech proceeds from egocentric to social speech.","src":"M2 Form"},{"id":"m2f-34","q":"Menarche (first menstruation) occurs between 12 and 13 years old.","options":["True","False"],"correct":0,"corrects":[0],"explain":"Secondary sex characteristics of girls include menstruation; the first menstruation is called menarche, which occurs between 12 and 13 years old.","explainWrong":"Secondary sex characteristics of girls include menstruation; the first menstruation is called menarche, which occurs between 12 and 13 years old.","src":"M2 Form"},{"id":"m2f-35","q":"Which of the following is a health problem of the adolescent?","options":["School phobia","Learning difficulties","Acne vulgaris","Scoliosis"],"correct":2,"corrects":[2],"explain":"Health problems of adolescence include premenstrual syndrome, dysmenorrhea, masturbation, postural defects, fatigue, anemia, acne vulgaris and obesity. School phobia, learning difficulties and scoliosis are school-age problems.","explainWrong":"Health problems of adolescence include premenstrual syndrome, dysmenorrhea, masturbation, postural defects, fatigue, anemia, acne vulgaris and obesity. School phobia, learning difficulties and scoliosis are school-age problems.","src":"M2 Form"},{"id":"m2f-36","q":"If the adolescent fails to develop a sense of identity, he develops a sense of self-confusion.","options":["True","False"],"correct":0,"corrects":[0],"explain":"The adolescent develops a sense of identity; if he is unable to formulate a satisfactory identity he develops a sense of self-confusion.","explainWrong":"The adolescent develops a sense of identity; if he is unable to formulate a satisfactory identity he develops a sense of self-confusion.","src":"M2 Form"}]}]};
+const FC_SECTIONS = [
+  {name:"Essay Flashcards", cards: QUESTIONS.filter(q=>q.type==="written").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"Essay Flashcards", src:q.src || "Special Notes", special:false}))},
+  {name:"Special O.Nursing Questions", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p></div>', sec:"Special O.Nursing Questions", src:item.src || "Special Notes", special:true}))},
+  {name:"M2 Form — 36 questions", cards: ROUNDS_DATA.groups[0].cards.map(c=>({id:c.id, q:c.q, qHtml:esc(c.q)+'<ol class="am-opts" type="a">'+c.options.map(o=>"<li>"+esc(o)+"</li>").join("")+"</ol>", aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة الصحيحة</div><p><b>Correct answer: '+esc(c.options[c.correct])+'</b></p><p>'+esc(c.explain)+'</p></div>', sec:"M2 Form — 36 questions", src:c.src, special:false}))},
+];
+const allFcCards = [];
+FC_SECTIONS.forEach((sec, si) => sec.cards.forEach(c => allFcCards.push({...c, secIdx: si})));
+const fcCardById = Object.fromEntries(allFcCards.map(c => [c.id, c]));
+/* explicit FC-group map: the old secIdx-range rule (essay < N /
+   special >= N) broke when the Rounds groups were appended. */
+const ESSAY_GROUPS = [0];
+const SPECIAL_GROUPS = [1];
+const ROUNDS_GROUPS = [2];
+
+/* home sections (topic cards): 0 MCQ, 1 True/False, 2 Essay, 3 Special, 4 Google Forms Rounds */
+const HOME_SECTIONS = [
+  {name:"MCQ", meta:"اختيار من متعدد", count:14, kind:"scored", type:"mcq", cardId:"sec-mcq"},
+  {name:"True / False", meta:"صح وخطأ", count:5, kind:"scored", type:"tf", cardId:"sec-tf"},
+  {name:"Essay Flashcards", meta:"بطاقات مقالية", count:6, kind:"fc", group:"essay", cardId:"flashcards"},
+  {name:"Special O.Nursing Questions", meta:"13 سؤال", count:13, kind:"fc", group:"special", cardId:"special"},
+  {name:"Google Forms Rounds", meta:"36 سؤال", count:36, kind:"fc", group:"rounds", cardId:"rounds"},
+];
+let selected = new Set(HOME_SECTIONS.map((_, i) => i));
+let fcQueue = [], fcIdx = 0, fcFlipped = false;
+let optScope = 'all', optShuffle = 'off';
+let requeueMode = 'none', requeueMins = 3;
+let endQueue = [], dueList = [], reviewIds = new Set();
+
+/* ================= scored-quiz globals (local timed-mode hooks) ================= */
+const LVL = {easy:"سهل", med:"متوسط", hard:"صعب"};
+const LVLCLS = {easy:"easy", med:"med", hard:"hard"};
+const KEY = "onursing_pediatrics_module2_progress_v1";
+let selectedLvl = "all";
+let queue = [], idx = 0, score = 0, answered = 0, results = [];
+let levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+let locked = false;
+
+function loadProg(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function saveProg(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
+
+
+/* ================= HOME ================= */
+function sectionStats(si){
+  const sec = HOME_SECTIONS[si];
+  if(sec.kind === "scored"){
+    const p = loadProg();
+    const done = p.done || {}, correct = p.correct || {};
+    const ids = QUESTIONS.filter(q=>q.type===sec.type).map(q=>q.id);
+    const a = ids.filter(id=>done[id]).length;
+    const c = ids.filter(id=>correct[id]).length;
+    return {total: ids.length, known: a, correct: c};
+  }
+  const groups = sec.group === "essay" ? ESSAY_GROUPS
+    : sec.group === "special" ? SPECIAL_GROUPS : ROUNDS_GROUPS;
+  const ids = allFcCards.filter(c=>groups.indexOf(c.secIdx) !== -1).map(c=>c.id);
+  const k = ids.filter(id=>fcKnown.has(id)).length;
+  return {total: ids.length, known: k};
+}
+function renderTopics(){
+  const list = $('topic-list');
+  list.innerHTML = '';
+  HOME_SECTIONS.forEach((sec, i) => {
+    const {total, known: k, correct} = sectionStats(i);
+    const pct = total ? Math.round(k/total*100) : 0;
+    const card = document.createElement('div');
+    card.className = 'topic-card' + (selected.has(i) ? ' checked' : '');
+    card.id = sec.cardId;
+    const meta = sec.kind === "scored"
+      ? (sec.meta + ' • ' + k + '/' + total + ' answered' + (correct ? ' • ' + correct + ' صح' : ''))
+      : (sec.meta + ' • ' + k + '/' + total + ' known');
+    card.innerHTML =
+      '<div class="topic-card-top">' +
+        '<div class="topic-check">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>' +
+        '</div>' +
+        '<div class="topic-progress-ring">' +
+          '<svg viewBox="0 0 30 30">' +
+            '<circle class="bg-ring" cx="15" cy="15" r="12"/>' +
+            '<circle class="fg-ring" cx="15" cy="15" r="12"/>' +
+          '</svg>' +
+          '<div class="pct">' + pct + '%</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="topic-info">' +
+        '<div class="t-name" dir="ltr" style="text-align:left">' + sec.name + '</div>' +
+        '<div class="t-meta">' + meta + '</div>' +
+      '</div>';
+    const fg = card.querySelector('.fg-ring');
+    const C = 2*Math.PI*12;
+    fg.style.strokeDasharray = C;
+    fg.style.strokeDashoffset = C*(1-pct/100);
+    card.addEventListener('click', () => {
+      selected.has(i) ? selected.delete(i) : selected.add(i);
+      renderTopics(); updateSelBar();
+    });
+    list.appendChild(card);
+  });
+}
+function updateSelBar(){
+  $('sel-count').textContent = selected.size + ' أقسام محددة';
+  $('btn-start').disabled = selected.size === 0;
+}
+function updateHomeStats(){
+  $('stat-total').textContent = QUESTIONS.filter(q=>q.type!=="written").length;
+  $('stat-topics').textContent = allFcCards.length;
+  $('stat-known').textContent = Math.round(fcKnown.size/allFcCards.length*100) + '%';
+  renderMissedBin();
+}
+function renderMissedBin(){
+  const arr = allFcCards.filter(c => fcMissed.has(c.id));
+  $('missed-count').textContent = arr.length + ' بطاقة مستنية مراجعة';
+  $('btn-review-missed').disabled = arr.length === 0;
+}
+$('btn-review-missed').addEventListener('click', () => {
+  fcQueue = allFcCards.filter(c => fcMissed.has(c.id));
+  if(!fcQueue.length) return;
+  fcIdx = 0; endQueue = []; dueList = []; reviewIds = new Set();
+  showScreen('study');
+  renderFcCard();
+  toast('مراجعة سريعة للبطاقات اللي مش عارفها ⚡');
+});
+$('btn-select-all').addEventListener('click', () => {
+  selected = selected.size === HOME_SECTIONS.length ? new Set() : new Set(HOME_SECTIONS.map((_,i)=>i));
+  renderTopics(); updateSelBar();
+});
+$('btn-reset-all').addEventListener('click', () => {
+  let ok = true;
+  if(typeof confirm === 'function') ok = confirm('متأكد عايز تمسح كل التقدم المحفوظ؟');
+  if(!ok) return;
+  fcKnown = new Set(); saveFcKnown(); fcMissed = new Set(); saveFcMissed();
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  renderTopics(); updateHomeStats(); refreshHome();
+});
+function refreshHome(){
+  const p = loadProg();
+  const done = p.done || {}, correct = p.correct || {};
+  const n = Object.keys(done).length;
+  const c = Object.keys(correct).length;
+  $('home-stats').textContent = n ? ("تقدّمك: أجبت على " + n + " سؤال من 36 — إجابات صحيحة: " + c + (p.best!=null ? (" • أفضل نتيجة: " + p.best + "%") : "")) : "ابدأ من السهل وتدرّج — كل سؤال معه تلميح وشرح.";
+  $('btn-resume').classList.toggle('hidden', !n || n>=36);
+}
+document.querySelectorAll("#levels .lvl").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#levels .lvl").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); selectedLvl = b.dataset.lvl;
+  });
+});
+/* primary Start: scored sections -> quiz (timed per the mode toggle, full 36);
+   flashcards only -> settings screen for the flip-card study flow */
+function onPrimaryStart(){
+  const scoredSel = selected.has(0) || selected.has(1);
+  const fcSel = selected.has(2) || selected.has(3) || selected.has(4);
+  if(scoredSel){ startQuiz(false); return; }
+  if(fcSel){ renderSettings(); showScreen('settings'); return; }
+}
+$('btn-start').addEventListener('click', onPrimaryStart);
+$('btn-resume').addEventListener('click', ()=>startQuiz(true));
+
+/* ================= SETTINGS (flashcard study) ================= */
+function fcSelectedGroups(){
+  const groups = [];
+  if(selected.has(2)) groups.push(0);
+  if(selected.has(3)) groups.push(1);
+  if(selected.has(4)) groups.push(...ROUNDS_GROUPS);
+  return groups;
+}
+function queuePreview(){
+  let cards = [];
+  fcSelectedGroups().forEach(i => cards.push(...FC_SECTIONS[i].cards));
+  if(optScope === 'unknown') cards = cards.filter(c => !fcKnown.has(c.id));
+  return cards;
+}
+function renderSettings(){
+  const cards = [];
+  fcSelectedGroups().forEach(i => cards.push(...FC_SECTIONS[i].cards));
+  const k = cards.filter(c => fcKnown.has(c.id)).length;
+  const pct = cards.length ? Math.round(k/cards.length*100) : 0;
+  ringSet($('settings-ring'), pct);
+  $('settings-pct').textContent = pct + '%';
+  $('settings-progress-txt').textContent = k + ' من ' + cards.length + ' بطاقة معروفة';
+  updateQueueNote();
+}
+function updateQueueNote(){
+  const n = queuePreview().length;
+  $('queue-note').textContent = n ? ('عدد البطاقات في الجلسة: ' + n) : 'مفيش بطاقات — كل البطاقات المحددة معروفة ✓';
+  $('btn-start-study').disabled = n === 0;
+}
+document.querySelectorAll('.opt-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    const g = b.dataset.group;
+    document.querySelectorAll('.opt-btn[data-group="' + g + '"]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    if(g === 'scope') optScope = b.dataset.val;
+    if(g === 'shuffle') optShuffle = b.dataset.val;
+    if(g === 'requeue'){
+      requeueMode = b.dataset.val;
+      $('requeue-time-row').classList.toggle('disabled', requeueMode !== 'time');
+    }
+    updateQueueNote();
+  });
+});
+document.querySelectorAll('.time-chip').forEach(ch => {
+  ch.addEventListener('click', () => {
+    document.querySelectorAll('.time-chip').forEach(x => x.classList.remove('active'));
+    ch.classList.add('active');
+    requeueMins = parseInt(ch.dataset.mins, 10);
+  });
+});
+$('btn-back-home').addEventListener('click', () => { renderTopics(); updateHomeStats(); showScreen('home'); });
+$('btn-clear-selection-progress').addEventListener('click', () => {
+  fcSelectedGroups().forEach(i => FC_SECTIONS[i].cards.forEach(c => fcKnown.delete(c.id)));
+  saveFcKnown(); renderSettings(); renderTopics(); updateHomeStats();
+});
+$('btn-start-study').addEventListener('click', () => {
+  fcQueue = queuePreview();
+  if(optShuffle === 'on') shuffle(fcQueue);
+  fcIdx = 0; endQueue = []; dueList = []; reviewIds = new Set();
+  showScreen('study');
+  renderFcCard();
+});
+
+/* ================= STUDY (flip flashcards) ================= */
+function renderFcCard(){
+  const c = fcQueue[fcIdx];
+  if(!c){ showFcSummary(); return; }
+  fcFlipped = false;
+  $('flashcard').classList.remove('flipped');
+  $('mark-row').classList.add('hidden');
+  $('fc-qnum').textContent = c.id.toUpperCase();
+  $('fc-qtitle').innerHTML = c.qHtml;
+  $('fc-src').innerHTML = srcTag(c.src, c.special);
+  $('fc-answer').innerHTML = c.aHtml;
+  $('card-sec').textContent = c.sec;
+  $('card-ext').classList.add('hidden');
+  $('card-review').classList.toggle('hidden', !reviewIds.has(c.id));
+  $('card-known').classList.toggle('hidden', !fcKnown.has(c.id));
+  $('qcounter').textContent = (fcIdx+1) + ' / ' + fcQueue.length;
+  $('qbar-fill').style.width = (fcQueue.length ? (fcIdx/fcQueue.length*100) : 0) + '%';
+  $('btn-prev').disabled = fcIdx === 0;
+  $('fc-answer').scrollTop = 0;
+}
+$('flashcard').addEventListener('click', () => {
+  fcFlipped = !fcFlipped;
+  $('flashcard').classList.toggle('flipped', fcFlipped);
+  $('mark-row').classList.toggle('hidden', !fcFlipped);
+});
+$('btn-know').addEventListener('click', e => {
+  e.stopPropagation();
+  const id = fcQueue[fcIdx].id;
+  fcKnown.add(id); saveFcKnown();
+  fcMissed.delete(id); saveFcMissed();
+  dueList = dueList.filter(d => d.id !== id);
+  reviewIds.delete(id);
+  nextFcCard();
+});
+$('btn-dunno').addEventListener('click', e => {
+  e.stopPropagation();
+  const id = fcQueue[fcIdx].id;
+  fcKnown.delete(id); saveFcKnown();
+  fcMissed.add(id); saveFcMissed();
+  if(requeueMode === 'end'){
+    if(!endQueue.includes(id)) endQueue.push(id);
+  } else if(requeueMode === 'time'){
+    dueList = dueList.filter(d => d.id !== id);
+    dueList.push({id, due: Date.now() + requeueMins*60000});
+    toast('هترجعلك بعد ' + (requeueMins === 1 ? 'دقيقة' : requeueMins + ' دقايق') + ' ⏰');
+  }
+  nextFcCard();
+});
+function pumpDue(){
+  const now = Date.now();
+  const dueNow = dueList.filter(d => d.due <= now);
+  if(!dueNow.length) return;
+  dueList = dueList.filter(d => d.due > now);
+  const remaining = new Set(fcQueue.slice(fcIdx+1).map(c => c.id));
+  const insert = [];
+  dueNow.forEach(d => {
+    if(!remaining.has(d.id) && fcCardById[d.id]){
+      insert.push(fcCardById[d.id]); remaining.add(d.id); reviewIds.add(d.id);
+    }
+  });
+  if(insert.length) fcQueue = fcQueue.slice(0, fcIdx+1).concat(insert, fcQueue.slice(fcIdx+1));
+}
+function nextFcCard(){
+  pumpDue();
+  if(fcIdx < fcQueue.length - 1){ fcIdx++; renderFcCard(); }
+  else if(requeueMode === 'end' && endQueue.length){
+    fcQueue = endQueue.map(id => fcCardById[id]).filter(Boolean);
+    endQueue = [];
+    reviewIds = new Set(fcQueue.map(c => c.id));
+    fcIdx = 0;
+    toast('جولة مراجعة للبطاقات الغلط 🔁');
+    renderFcCard();
+  }
+  else {
+    $('qbar-fill').style.width = '100%';
+    setTimeout(showFcSummary, 350);
+  }
+}
+$('btn-next-card').addEventListener('click', nextFcCard);
+$('btn-prev').addEventListener('click', () => { if(fcIdx > 0){ fcIdx--; renderFcCard(); } });
+$('btn-shuffle').addEventListener('click', () => {
+  const rest = fcQueue.slice(fcIdx + 1);
+  shuffle(rest);
+  fcQueue = fcQueue.slice(0, fcIdx + 1).concat(rest);
+  renderFcCard();
+});
+$('btn-exit-study').addEventListener('click', () => {
+  renderTopics(); updateHomeStats(); showScreen('home');
+});
+document.addEventListener('keydown', e => {
+  if(!$('screen-study').classList.contains('active')) return;
+  if(e.code === 'Space'){ e.preventDefault(); $('flashcard').click(); }
+  if(e.code === 'ArrowLeft'){ $('btn-next-card').click(); }
+  if(e.code === 'ArrowRight'){ $('btn-prev').click(); }
+});
+
+/* ================= SUMMARY (flashcards) ================= */
+function showFcSummary(){
+  const k = fcQueue.filter(c => fcKnown.has(c.id)).length;
+  const total = fcQueue.length;
+  const pct = total ? Math.round(k/total*100) : 0;
+  ringSetBig($('results-ring'), 65, pct);
+  setTimeout(() => { $('results-pct').textContent = pct + '%'; }, 60);
+  $('results-known').textContent = k;
+  $('results-unknown').textContent = total - k;
+  $('results-total').textContent = total;
+  $('results-title').textContent = pct === 100 ? 'ممتاز! كلها معروفة 🎉' : pct >= 70 ? 'عاش! قربت تخلصها 💪' : 'خلصت الجلسة 🩺';
+  $('results-sub').textContent = pct === 100 ? 'مفيش حاجة تراجعها' : 'راجع البطاقات اللي لسه مش عارفها تحت';
+
+  const list = $('review-list');
+  list.innerHTML = '';
+  const unknown = fcQueue.filter(c => !fcKnown.has(c.id));
+  if(!unknown.length){
+    list.innerHTML = '<div class="empty-review">مفيش بطاقات محتاجة مراجعة — كله تمام ✓</div>';
+  } else {
+    unknown.forEach(c => {
+      const item = document.createElement('div');
+      item.className = 'review-item';
+      item.innerHTML = '<div class="rq">' + c.id.toUpperCase() + '. ' + c.qHtml + '</div>' +
+        '<div class="ra">' + c.aHtml + '</div>';
+      item.addEventListener('click', () => item.classList.toggle('open'));
+      list.appendChild(item);
+    });
+  }
+  renderTopics(); updateHomeStats();
+  showScreen('summary');
+}
+$('btn-retry-unknown').addEventListener('click', () => {
+  fcQueue = fcQueue.filter(c => !fcKnown.has(c.id));
+  if(!fcQueue.length){ showScreen('home'); return; }
+  if(optShuffle === 'on') shuffle(fcQueue);
+  fcIdx = 0;
+  showScreen('study');
+  renderFcCard();
+});
+$('btn-go-home-2').addEventListener('click', () => { renderTopics(); updateHomeStats(); showScreen('home'); });
+$('btn-summary-exit').addEventListener('click', () => { renderTopics(); updateHomeStats(); showScreen('home'); });
+
+/* ================= SCORED QUIZ (MCQ + True/False, flip-card design) ================= */
+function buildQueue(resume){
+  /* The timed attempt always runs the FULL 19 scored questions (timer rule);
+     the level filter only narrows practice, and timed mode forces 'all'
+     for a timed start (v2 parity). */
+  let pool = QUESTIONS.filter(q => q.type!=="written" && (selectedLvl==="all" || q.level===selectedLvl));
+  if(resume){
+    const p = loadProg(); const done = p.done || {};
+    pool = pool.filter(q => !done[q.id]);
+    if(!pool.length){ pool = QUESTIONS.filter(q => q.type!=="written" && (selectedLvl==="all" || q.level===selectedLvl)); }
+  }
+  return pool.slice();
+}
+function startQuiz(resume){
+  /* v2 snippet wraps this function: name/number gate, mode + duration,
+     server start, session restore, countdown, progress reporting. */
+  queue = buildQueue(resume); idx = 0; score = 0; answered = 0; results = [];
+  levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  queue.forEach(q=>{ if(q.type!=="written") levelStats[q.level].t++; });
+  showScreen('quiz');
+  renderQ();
+}
+function cur(){ return queue[idx]; }
+function renderQ(){
+  const q = cur(); locked = false;
+  $("quiz-card").classList.remove("flipped");
+  $("prog-fill").style.width = (idx/queue.length*100) + "%";
+  $("q-count").textContent = (idx+1) + " / " + queue.length;
+  $("q-badge").innerHTML = '<span class="badge '+LVLCLS[q.level]+'">'+LVL[q.level]+'</span>';
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  $("quiz-sec").textContent = q.type === "mcq" ? "MCQ" : "True / False";
+  $("quiz-qnum").textContent = q.id.toUpperCase();
+  $("q-stem").innerHTML = q.q + (q.ar ? '<span class="ar-note">'+q.ar+'</span>' : "");
+  $("q-src").innerHTML = '<span class="srctag">المصدر: ' + esc(q.src || "Special Notes") + '</span>';
+  $("q-hint").classList.remove("show"); $("q-hint").textContent = q.hint || "";
+  $("btn-hint").style.display = q.hint ? "" : "none";
+  const ex = $("q-explain"); ex.classList.remove("show","ok","no"); ex.innerHTML = "";
+  const mo = $("q-model"); mo.classList.remove("show"); mo.textContent = "";
+  $("btn-next").classList.add("hidden"); $("btn-finish").classList.add("hidden");
+  const body = $("q-body"); body.innerHTML = "";
+  if(q.type === "mcq"){
+    const box = document.createElement("div"); box.className = "opts";
+    q.options.forEach((op,i)=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = op;
+      b.addEventListener("click", ()=>answerMcq(i, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "tf"){
+    const box = document.createElement("div"); box.className = "tf";
+    [["True", true], ["False", false]].forEach(([label, val])=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = label;
+      b.addEventListener("click", ()=>answerTf(val, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  }
+}
+$("btn-hint").addEventListener("click", ()=>{ $("q-hint").classList.toggle("show"); });
+/* tap the flipped card to flip back to the question */
+$("quiz-card").addEventListener("click", (e)=>{
+  /* an option tap bubbles up here — it must NOT flip the card back, or the
+     explanation would vanish the instant the student answers (bug found
+     by the fold-in harness 2026-11-23) */
+  if(e.target.closest(".opt")) return;
+  if($("quiz-card").classList.contains("flipped")) $("quiz-card").classList.remove("flipped");
+});
+function markProgress(id, ok){
+  const p = loadProg(); p.done = p.done || {}; p.correct = p.correct || {};
+  p.done[id] = true; if(ok) p.correct[id] = true; saveProg(p);
+}
+function finishAnswer(ok){
+  answered++; if(ok) score++;
+  markProgress(cur().id, ok);
+  results.push({id:cur().id, ok:ok});
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  showNav();
+}
+function showNav(){
+  if(idx < queue.length-1){ $("btn-next").classList.remove("hidden"); }
+  else { $("btn-finish").classList.remove("hidden"); }
+}
+function answerMcq(i, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (i === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach((el, j)=>{
+    el.disabled = true;
+    if(j === q.correct) el.classList.add("correct");
+    if(j === i && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + q.options[q.correct] + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+  $("quiz-card").classList.add("flipped");
+}
+function answerTf(val, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (val === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach(el=>{
+    el.disabled = true;
+    const v = el.textContent === "True";
+    if(v === q.correct) el.classList.add("correct");
+    if(el === btn && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + (q.correct ? "True" : "False") + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+  $("quiz-card").classList.add("flipped");
+}
+$("btn-next").addEventListener("click", ()=>{ idx++; renderQ(); });
+$("btn-finish").addEventListener("click", showResults);
+$("btn-quiz-exit").addEventListener("click", ()=>{ renderTopics(); updateHomeStats(); refreshHome(); showScreen('home'); });
+function showResults(){
+  showScreen('results');
+  const total = results.length || 1;
+  const pct = Math.round(score/total*100);
+  $("res-pct").textContent = pct + "%";
+  const ring = $("ring-fg");
+  ring.style.strokeDashoffset = 408 - (408*pct/100);
+  const p = loadProg(); if(p.best==null || pct > p.best){ p.best = pct; saveProg(p); }
+  let msg = pct>=90 ? "ممتاز! الموضوع ده بقى في جيبك." : pct>=70 ? "كويس جداً — راجع الغلطات وهتبقى ممتاز." : pct>=50 ? "بداية كويسة — راجع الشرح والغلطات وحاول تاني." : "محتاج مراجعة — ارجع للشرح في الملف وحاول تاني.";
+  $("res-line").innerHTML = "أجبت صح على <b>" + score + "</b> من <b>" + total + "</b> سؤال<br>" + msg;
+  let rows = "<tr><th>المستوى</th><th>صح</th><th>من</th></tr>";
+  const agg = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  results.forEach(r=>{ const q = QUESTIONS.find(x=>x.id===r.id); if(!q) return; agg[q.level].t++; if(r.ok) agg[q.level].c++; });
+  ["easy","med","hard"].forEach(l=>{ if(agg[l].t) rows += "<tr><td>"+LVL[l]+"</td><td>"+agg[l].c+"</td><td>"+agg[l].t+"</td></tr>"; });
+  $("res-table").innerHTML = rows;
+}
+$("btn-retry").addEventListener("click", ()=>startQuiz(false));
+$("btn-home").addEventListener("click", ()=>{
+  renderTopics(); updateHomeStats(); refreshHome(); showScreen('home');
+});
+
+/* O.Nursing — QR-only protection: block copying, right-click, printing */
+document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+document.addEventListener("copy", function(e){ e.preventDefault(); });
+document.addEventListener("cut", function(e){ e.preventDefault(); });
+document.addEventListener("dragstart", function(e){ e.preventDefault(); });
+document.addEventListener("keydown", function(e){
+  if((e.ctrlKey || e.metaKey) && ["c","x","u","s","p","a"].indexOf(e.key.toLowerCase()) !== -1){ e.preventDefault(); }
+});
+
+
+/* ---------- INIT ---------- */
+renderTopics(); updateSelBar(); updateHomeStats(); refreshHome();
 </script>
 <script src="timer-snippet-v2.js"></script>
 </body>
